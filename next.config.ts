@@ -1,9 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
-  cacheComponents: true,
-  partialPrefetching: true,
+  // Les modules jsPDF / SheetJS / Supabase tournent côté serveur uniquement (routes API).
+  serverExternalPackages: ["jspdf", "xlsx"],
   turbopack: {
     rules: {
       "*.css": {
@@ -11,6 +10,9 @@ const nextConfig: NextConfig = {
         as: "*.css",
       },
     },
+  },
+  experimental: {
+    serverActions: { bodySizeLimit: "4mb" },
   },
 };
 

@@ -39,3 +39,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Stockage local de développement (jamais en production)
+/.data/
+!.env.example
