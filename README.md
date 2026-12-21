@@ -1,5 +1,7 @@
 # N'ZAHIA – Mairie de Téhini
 
+> **Aperçu en ligne du template** (pages statiques, données fictives) : https://kouakoumark9-blip.github.io/projetmarie/
+
 Application web de gestion municipale (Phase 1) : accueil des citoyens, demandes, courrier, dossiers,
 circuit de validation, documents officiels PDF, rapports. **Aucun écran de connexion** : l'URL ouvre
 directement le tableau de bord ; l'utilisateur choisit son **profil actif** dans l'en-tête.
