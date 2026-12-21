@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { Landmark } from "lucide-react";
 import { getSettings } from "@/lib/settings";
 
 export const dynamic = "force-dynamic";
@@ -10,7 +9,7 @@ export default async function CitoyenLayout({ children }: { children: React.Reac
     <div className="min-h-screen bg-white">
       <header className="bg-marine text-slate-950">
         <div className="mx-auto flex max-w-5xl items-center gap-3 px-4 py-3">
-          <Link href="/citoyen" className="flex items-center gap-2.5"><Landmark className="size-6" /><span className="text-lg font-bold">{s.app_name}</span></Link>
+          <Link href="/citoyen" className="flex items-center gap-3">{/* eslint-disable-next-line @next/next/no-img-element */}<img src="/logo-tehini.png" alt="Blason de la commune de Téhini" className="size-12 rounded bg-white object-contain p-0.5" /><span className="text-lg font-bold">{s.app_name}</span></Link>
           <span className="ml-auto hidden text-sm text-slate-900 sm:block">Portail des citoyens</span>
         </div>
       </header>

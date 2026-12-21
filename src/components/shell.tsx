@@ -3,7 +3,7 @@ import * as React from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
-  BarChart3, BookOpen, Building2, Coins, GraduationCap, Hammer, ShieldCheck, FolderOpen, Landmark, LayoutDashboard, Lock, Menu, Search, Settings, X,
+  BarChart3, BookOpen, Building2, Coins, GraduationCap, Hammer, ShieldCheck, FolderOpen, LayoutDashboard, Lock, Menu, Search, Settings, X,
   UserRound, ChevronDown,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -127,7 +127,7 @@ export function Shell({ appName, logoUrl, agents, activeId, modules, pinEnabled,
           {open ? <X className="size-5" /> : <Menu className="size-5" />}
         </button>
         <Link href="/" className="flex shrink-0 items-center gap-2.5">
-          <Brand logoUrl={logoUrl} size={32} />
+          <Brand logoUrl={logoUrl} size={44} />
           <span className="hidden text-lg font-bold leading-tight sm:block">{appName}</span>
         </Link>
         <form className="relative ml-2 min-w-0 flex-1 sm:max-w-md" onSubmit={(e) => { e.preventDefault(); if (q.trim()) router.push(`/recherche?q=${encodeURIComponent(q.trim())}`); }}>
@@ -153,17 +153,17 @@ export function Shell({ appName, logoUrl, agents, activeId, modules, pinEnabled,
       )}
       <div className="pt-14 lg:pl-60">
         <main className="p-4 sm:p-6">{children}</main>
+        <footer className="border-t border-slate-200 px-4 py-3 text-center text-xs text-slate-500 sm:px-6">{appName} · Commune de Téhini · Unité – Travail – Progrès</footer>
       </div>
     </div>
   );
 }
 
+/** Logo de la commune (celui des paramètres, sinon le blason de Téhini fourni avec l'application). */
 export function Brand({ logoUrl, size = 40 }: { logoUrl: string | null; size?: number }) {
-  return logoUrl ? (
+  return (
     // eslint-disable-next-line @next/next/no-img-element
-    <img src={logoUrl} alt="Logo" width={size} height={size} className="shrink-0 rounded bg-white object-contain p-0.5" style={{ width: size, height: size }} />
-  ) : (
-    <div className="grid shrink-0 place-items-center rounded-md bg-black/10 text-slate-950" style={{ width: size, height: size }}><Landmark className="size-5" /></div>
+    <img src={logoUrl ?? "/logo-tehini.png"} alt="Blason de la commune de Téhini" width={size} height={size} className="shrink-0 rounded bg-white object-contain p-0.5" style={{ width: size, height: size }} />
   );
 }
 

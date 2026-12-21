@@ -9,6 +9,14 @@ import { getSettings, type AppSettings } from "../settings";
 export interface Img { dataUrl: string; fmt: "PNG" | "JPEG" }
 export interface Branding { settings: AppSettings; logo?: Img; signature?: Img; arms?: Img }
 
+/** Blason de la commune de Téhini (public/logo-tehini.png) : logo par défaut des documents. */
+function communeLogo(): Img | undefined {
+  try {
+    const buf = fs.readFileSync(path.join(process.cwd(), "public", "logo-tehini.png"));
+    return { dataUrl: `data:image/png;base64,${buf.toString("base64")}`, fmt: "PNG" };
+  } catch { return undefined; }
+}
+
 /** Armoiries de la République (public/armoiries.png) : logo par défaut et filigrane des documents. */
 function armoiries(): Img | undefined {
   try {
@@ -29,7 +37,7 @@ async function loadImg(path: string): Promise<Img | undefined> {
 export async function loadBranding(): Promise<Branding> {
   const settings = await getSettings();
   const [logo, signature] = await Promise.all([loadImg(settings.logo_path), loadImg(settings.signature_path)]);
-  return { settings, logo: logo ?? armoiries(), signature, arms: armoiries() };
+  return { settings, logo: logo ?? communeLogo(), signature, arms: armoiries() };
 }
 
 export const qrDataUrl = (text: string) => QRCode.toDataURL(text, { margin: 1, width: 240, errorCorrectionLevel: "M" });

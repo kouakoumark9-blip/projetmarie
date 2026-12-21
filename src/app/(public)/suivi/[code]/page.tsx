@@ -17,7 +17,7 @@ export default async function TrackPage({ params }: { params: Promise<{ code: st
   return (
     <main className="mx-auto grid min-h-screen max-w-md place-items-center p-4">
       <div className="w-full rounded-lg bg-white p-6 text-center">
-        <p className="text-xs font-semibold uppercase tracking-wider text-orange-text">{settings.app_name}</p>
+        {/* eslint-disable-next-line @next/next/no-img-element */}<img src="/logo-tehini.png" alt="Blason de la commune de Téhini" className="mx-auto mb-2 h-16 w-auto" /><p className="text-xs font-semibold uppercase tracking-wider text-orange-text">{settings.app_name}</p>
         {r ? (<>
           <CheckCircle2 className="mx-auto mt-4 size-12 text-ok" />
           <h1 className="mt-2 text-lg font-bold">Suivi de votre demande</h1>
