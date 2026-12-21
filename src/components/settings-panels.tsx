@@ -27,7 +27,7 @@ export function GeneralPanel({ s }: { s: Pub }) {
         <Field label="Préfixe des références" hint="Ex. TEH → TEH-DC-2026-001"><Input value={v.ref_prefix} onChange={set("ref_prefix")} /></Field>
         <Field label="Adresse de la mairie"><Input value={v.address} onChange={set("address")} /></Field>
         <Field label="Téléphone"><Input value={v.phone} onChange={set("phone")} /></Field>
-        <Field label="URL publique de l'application" hint="Utilisée dans les QR codes (suivi et vérification). Laissez vide pour la détecter automatiquement." className="sm:col-span-2"><Input value={v.public_base_url} onChange={set("public_base_url")} placeholder="https://nzahia.vercel.app" /></Field>
+        <Field label="URL publique de l'application" hint="Utilisée dans les QR codes (suivi et vérification). Laissez vide pour la détecter automatiquement." className="sm:col-span-2"><Input value={v.public_base_url} onChange={set("public_base_url")} placeholder="https://mairie-tehini.exemple.ci" /></Field>
         <div className="sm:col-span-2"><Button disabled={pending} onClick={() => run(() => saveGeneral(v), "Paramètres enregistrés")}>Enregistrer</Button></div>
       </CardContent></Card>
   );
