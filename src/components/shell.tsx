@@ -163,7 +163,7 @@ export function Shell({ appName, logoUrl, agents, activeId, modules, pinEnabled,
 export function Brand({ logoUrl, size = 40 }: { logoUrl: string | null; size?: number }) {
   return (
     // eslint-disable-next-line @next/next/no-img-element
-    <img src={logoUrl ?? "/logo-tehini.png"} alt="Blason de la commune de Téhini" width={size} height={size} className="shrink-0 rounded-md bg-white object-contain p-1 shadow-sm" style={{ width: size, height: size }} />
+    <img src={logoUrl ?? "/logo-tehini.png"} alt="Blason de la commune de Téhini" width={size} height={size} className="shrink-0 object-contain" style={{ width: size, height: size }} />
   );
 }
 
