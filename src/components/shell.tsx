@@ -127,7 +127,7 @@ export function Shell({ appName, logoUrl, agents, activeId, modules, pinEnabled,
           {open ? <X className="size-5" /> : <Menu className="size-5" />}
         </button>
         <Link href="/" className="flex shrink-0 items-center gap-2.5">
-          <Brand logoUrl={logoUrl} size={44} />
+          <Brand logoUrl={logoUrl} size={56} />
           <span className="hidden text-lg font-bold leading-tight sm:block">{appName}</span>
         </Link>
         <form className="relative ml-2 min-w-0 flex-1 sm:max-w-md" onSubmit={(e) => { e.preventDefault(); if (q.trim()) router.push(`/recherche?q=${encodeURIComponent(q.trim())}`); }}>
@@ -163,7 +163,7 @@ export function Shell({ appName, logoUrl, agents, activeId, modules, pinEnabled,
 export function Brand({ logoUrl, size = 40 }: { logoUrl: string | null; size?: number }) {
   return (
     // eslint-disable-next-line @next/next/no-img-element
-    <img src={logoUrl ?? "/logo-tehini.png"} alt="Blason de la commune de Téhini" width={size} height={size} className="shrink-0 rounded bg-white object-contain p-0.5" style={{ width: size, height: size }} />
+    <img src={logoUrl ?? "/logo-tehini.png"} alt="Blason de la commune de Téhini" width={size} height={size} className="shrink-0 rounded-md bg-white object-contain p-1 shadow-sm" style={{ width: size, height: size }} />
   );
 }
 
