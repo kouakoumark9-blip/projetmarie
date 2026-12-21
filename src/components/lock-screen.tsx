@@ -13,8 +13,8 @@ export function LockScreen({ appName, logoUrl }: { appName: string; logoUrl: str
   const { run, pending } = useRun();
   return (
     <div className="grid min-h-screen place-items-center bg-marine p-4">
-      <form onSubmit={(e) => { e.preventDefault(); run(() => unlockApp(pin)); }} className="w-full max-w-sm space-y-5 rounded-2xl bg-white p-8 text-center shadow-2xl">
-        <div className="mx-auto grid w-fit place-items-center rounded-2xl bg-marine p-2"><Brand logoUrl={logoUrl} size={48} /></div>
+      <form onSubmit={(e) => { e.preventDefault(); run(() => unlockApp(pin)); }} className="w-full max-w-sm space-y-5 rounded-lg bg-white p-8 text-center">
+        <div className="mx-auto grid w-fit place-items-center rounded-lg bg-marine p-2"><Brand logoUrl={logoUrl} size={48} /></div>
         <div>
           <h1 className="text-lg font-bold">{appName}</h1>
           <p className="mt-1 flex items-center justify-center gap-1.5 text-sm text-slate-500"><Lock className="size-4" /> Application verrouillée</p>

@@ -47,7 +47,7 @@ export function DocList({ docs, canArchive }: { docs: DocItem[]; canArchive: boo
         <div className="fixed inset-0 z-[80] flex flex-col bg-slate-900/80 p-3 sm:p-8" onClick={() => setPreview(null)}>
           <div className="mb-2 flex items-center justify-between text-white"><span className="truncate font-semibold">{preview.name}</span>
             <button onClick={() => setPreview(null)} aria-label="Fermer"><X /></button></div>
-          <div className="flex-1 overflow-auto rounded-xl bg-white" onClick={(e) => e.stopPropagation()}>
+          <div className="flex-1 overflow-auto rounded-md bg-white" onClick={(e) => e.stopPropagation()}>
             {preview.mime?.startsWith("image/")
               // eslint-disable-next-line @next/next/no-img-element
               ? <img src={`/api/files/${preview.id}`} alt={preview.name} className="mx-auto max-h-full object-contain" />

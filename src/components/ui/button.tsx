@@ -4,14 +4,14 @@ import { cn } from "@/lib/utils";
 
 /** Bouton (style shadcn/ui) — cibles larges pour le guichet. */
 export const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand disabled:pointer-events-none disabled:opacity-50 [&_svg]:size-4 [&_svg]:shrink-0",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand disabled:pointer-events-none disabled:opacity-50 [&_svg]:size-4 [&_svg]:shrink-0",
   {
     variants: {
       variant: {
-        default: "bg-brand text-white shadow-sm hover:bg-blue-800",
-        success: "bg-ok text-white shadow-sm hover:bg-green-800",
-        warn: "bg-warn text-white shadow-sm hover:bg-orange-600",
-        danger: "bg-danger text-white shadow-sm hover:bg-red-700",
+        default: "bg-brand text-white hover:bg-blue-800",
+        success: "bg-ok text-white hover:bg-green-800",
+        warn: "bg-warn text-white hover:bg-orange-600",
+        danger: "bg-danger text-white hover:bg-red-700",
         outline: "border border-slate-300 bg-white text-slate-800 hover:bg-slate-50",
         ghost: "text-slate-700 hover:bg-slate-100",
       },

@@ -2,7 +2,7 @@
 
 /* Palette institutionnelle N'ZAHIA */
 @theme inline {
-  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
   --color-brand: #1e40af;
   --color-brand-dark: #0f1f3d;
   --color-ok: #15803d;
@@ -13,7 +13,7 @@
 }
 
 :root {
-  --background: #f4f6fb;
+  --background: #f3f4f6;
   --foreground: #0f172a;
 }
 

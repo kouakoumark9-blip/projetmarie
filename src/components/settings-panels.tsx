@@ -54,11 +54,11 @@ export function BrandingPanel({ logoUrl, signatureUrl }: { logoUrl: string | nul
         {([["logo", "Logo de la commune", logoUrl], ["signature", "Signature du Maire (PNG fond transparent conseillé)", signatureUrl]] as const).map(([k, l, src]) => (
           <div key={k} className="space-y-2">
             <p className="text-sm font-medium">{l}</p>
-            <div className="grid h-28 place-items-center rounded-xl border border-dashed border-slate-300 bg-slate-50">
+            <div className="grid h-28 place-items-center rounded-md border border-dashed border-slate-300 bg-slate-50">
               {src ? <PreviewImg src={src} alt={l} /> : <span className="text-sm text-slate-400">Aucun fichier</span>}
             </div>
             <label className="inline-flex"><input type="file" accept="image/png,image/jpeg" hidden onChange={(e) => up(k, e.target.files?.[0])} />
-              <span className="inline-flex h-11 cursor-pointer items-center gap-2 rounded-xl border border-slate-300 bg-white px-4 text-sm font-semibold hover:bg-slate-50"><ImageUp className="size-4" /> Téléverser (PNG/JPEG, 1 Mo max)</span></label>
+              <span className="inline-flex h-11 cursor-pointer items-center gap-2 rounded-md border border-slate-300 bg-white px-4 text-sm font-semibold hover:bg-slate-50"><ImageUp className="size-4" /> Téléverser (PNG/JPEG, 1 Mo max)</span></label>
           </div>
         ))}
       </CardContent></Card>
@@ -128,7 +128,7 @@ export function TypesPanel({ types, services, templates }: { types: TypeRow[]; s
             </div>
             <div className="space-y-2"><p className="text-sm font-semibold">Circuit (ordre des étapes)</p>
               {t.circuit.map((s, i) => (
-                <div key={i} className="grid gap-2 rounded-xl bg-slate-50 p-2 sm:grid-cols-[2rem_1fr_12rem_9rem_auto] sm:items-center">
+                <div key={i} className="grid gap-2 rounded-md bg-slate-50 p-2 sm:grid-cols-[2rem_1fr_12rem_9rem_auto] sm:items-center">
                   <span className="text-center text-sm font-bold text-slate-400">{i + 1}</span>
                   <Input value={s.label} onChange={(e) => setStep(i, { label: e.target.value })} />
                   <Select value={s.role} onChange={(e) => setStep(i, { role: e.target.value as Role })}>{ROLES.map((r) => <option key={r.value} value={r.value}>{r.label}</option>)}</Select>

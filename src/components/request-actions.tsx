@@ -23,12 +23,12 @@ export function RequestActions({ id, a }: { id: string; a: AvailableActions }) {
   const nothing = !a.decide && !a.resume && !a.generate && !a.deliver && !a.close;
 
   if (nothing) {
-    return <p className="rounded-xl bg-slate-50 p-4 text-sm text-slate-600">{a.waitingFor ? <>En attente de l&apos;étape « <b>{a.waitingFor}</b> ». Changez de profil actif pour la traiter.</> : "Aucune action disponible pour votre profil sur ce dossier."}</p>;
+    return <p className="rounded-md bg-slate-50 p-4 text-sm text-slate-600">{a.waitingFor ? <>En attente de l&apos;étape « <b>{a.waitingFor}</b> ». Changez de profil actif pour la traiter.</> : "Aucune action disponible pour votre profil sur ce dossier."}</p>;
   }
   return (
     <div className="space-y-4">
       {a.decide && (
-        <div className="space-y-3 rounded-xl border border-blue-200 bg-blue-50/50 p-4">
+        <div className="space-y-3 rounded-md border border-blue-200 bg-blue-50/50 p-4">
           <p className="text-sm font-semibold text-slate-800">Étape à traiter : {a.stepLabel}</p>
           <Textarea value={comment} onChange={(e) => setComment(e.target.value)} placeholder="Commentaire (obligatoire pour un avis défavorable ou une demande de compléments)" />
           <div className="flex flex-wrap gap-2">

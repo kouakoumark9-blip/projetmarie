@@ -19,7 +19,7 @@ export function DocUpload({ requestId, mailId }: { requestId?: string; mailId?: 
     if (err) toast("err", err); else { toast("ok", "Pièce(s) ajoutée(s)"); setFiles([]); router.refresh(); }
   }
   return (
-    <div className="space-y-3 rounded-xl border border-dashed border-slate-300 p-4">
+    <div className="space-y-3 rounded-md border border-dashed border-slate-300 p-4">
       <FilePicker files={files} onChange={setFiles} />
       {files.length > 0 && <Button disabled={busy} onClick={send}><Upload /> Envoyer {files.length} fichier(s)</Button>}
     </div>

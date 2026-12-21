@@ -47,7 +47,7 @@ export default async function DemandesPage({ searchParams }: { searchParams: Pro
         {can(agent.role, "createRequest") && <Link href="/demandes/nouvelle"><Button size="lg"><Plus /> Nouvelle demande</Button></Link>}
       </PageHeader>
 
-      <div className="mb-4 flex gap-1 overflow-x-auto rounded-xl bg-white p-1 shadow-sm">
+      <div className="mb-4 flex gap-1 overflow-x-auto rounded-md bg-white p-1">
         {TABS.map((t) => (
           <Link key={t.key} href={`/demandes?${keep({ tab: t.key })}`}
             className={cn("flex h-10 items-center gap-2 whitespace-nowrap rounded-lg px-4 text-sm font-medium", tab === t.key ? "bg-brand text-white" : "text-slate-600 hover:bg-slate-100")}>

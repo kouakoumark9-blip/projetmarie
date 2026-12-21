@@ -17,7 +17,7 @@ export default async function VerifyPage({ params }: { params: Promise<{ code: s
   const mask = (s?: string) => (s ? `${s[0]}${"*".repeat(Math.max(2, s.length - 1))}` : "—");
   return (
     <main className="mx-auto grid min-h-screen max-w-md place-items-center p-4">
-      <div className="w-full rounded-2xl bg-white p-6 text-center shadow-lg">
+      <div className="w-full rounded-lg bg-white p-6 text-center">
         <p className="text-xs font-semibold uppercase tracking-wider text-brand">{settings.commune_name}</p>
         {doc ? (<>
           <BadgeCheck className="mx-auto mt-4 size-14 text-ok" />

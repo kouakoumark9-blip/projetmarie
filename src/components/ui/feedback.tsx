@@ -22,7 +22,7 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
       {children}
       <div className="no-print pointer-events-none fixed inset-x-0 bottom-4 z-[100] flex flex-col items-center gap-2 px-4" aria-live="polite">
         {items.map((t) => (
-          <div key={t.id} className={`pointer-events-auto flex max-w-lg items-start gap-2 rounded-xl px-4 py-3 text-sm font-medium shadow-lg ${t.kind === "ok" ? "bg-ok text-white" : "bg-danger text-white"}`}>
+          <div key={t.id} className={`pointer-events-auto flex max-w-lg items-start gap-2 rounded-md px-4 py-3 text-sm font-medium ${t.kind === "ok" ? "bg-ok text-white" : "bg-danger text-white"}`}>
             {t.kind === "ok" ? <CheckCircle2 className="mt-0.5 size-4 shrink-0" /> : <XCircle className="mt-0.5 size-4 shrink-0" />}
             <span>{t.text}</span>
           </div>
@@ -58,7 +58,7 @@ export function ConfirmButton({ title, message, confirmLabel = "Confirmer", onCo
       </Button>
       {open && (
         <div className="fixed inset-0 z-[90] grid place-items-center bg-slate-900/50 p-4" role="dialog" aria-modal="true" onClick={() => setOpen(false)}>
-          <div className="w-full max-w-md rounded-2xl bg-white p-6 shadow-xl" onClick={(e) => e.stopPropagation()}>
+          <div className="w-full max-w-md rounded-lg bg-white p-6" onClick={(e) => e.stopPropagation()}>
             <h3 className="text-lg font-semibold text-slate-900">{title}</h3>
             <p className="mt-2 text-sm text-slate-600">{message}</p>
             <div className="mt-6 flex justify-end gap-2">

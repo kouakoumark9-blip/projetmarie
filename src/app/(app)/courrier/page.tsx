@@ -26,7 +26,7 @@ export default async function CourrierPage({ searchParams }: { searchParams: Pro
       <PageHeader title="Courrier" subtitle="Registre des courriers entrants et sortants">
         {can(agent.role, "createMail") && <NewMailForm key={sens} direction={sens} services={services} agents={agents} incoming={incoming} />}
       </PageHeader>
-      <div className="mb-4 flex w-fit gap-1 rounded-xl bg-white p-1 shadow-sm">
+      <div className="mb-4 flex w-fit gap-1 rounded-md bg-white p-1">
         {(["entrant", "sortant"] as const).map((s) => (
           <Link key={s} href={`/courrier?sens=${s}`} className={cn("flex h-10 items-center gap-2 rounded-lg px-5 text-sm font-medium", sens === s ? "bg-brand text-white" : "text-slate-600 hover:bg-slate-100")}>
             {s === "entrant" ? "Entrants" : "Sortants"}<span className={cn("rounded-full px-2 text-xs", sens === s ? "bg-white/20" : "bg-slate-100")}>{counts[s]}</span>

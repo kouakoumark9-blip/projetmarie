@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { AlertTriangle, ArrowRight, CheckCircle2, FileCheck2, Inbox, Loader, Mail, Plus } from "lucide-react";
+import { ArrowRight, CheckCircle2, Plus } from "lucide-react";
 import { getSession } from "@/lib/session";
 import { dashboardData } from "@/lib/dashboard";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -11,11 +11,11 @@ import { can } from "@/lib/permissions";
 import { fmtDate, fullName } from "@/lib/utils";
 
 const CARDS = [
-  { key: "total", label: "Demandes citoyennes", icon: Inbox, color: "bg-brand", href: "/demandes" },
-  { key: "mailsPending", label: "Courriers entrants non traités", icon: Mail, color: "bg-warn", href: "/courrier" },
-  { key: "inProgress", label: "Dossiers en cours", icon: Loader, color: "bg-violet", href: "/demandes?tab=en_cours" },
-  { key: "toDeliver", label: "Documents à délivrer", icon: FileCheck2, color: "bg-ok", href: "/demandes?tab=pret_a_remettre" },
-  { key: "overdue", label: "Retards", icon: AlertTriangle, color: "bg-danger", href: "/demandes?retard=1" },
+  { key: "total", label: "Demandes citoyennes", color: "border-t-brand", href: "/demandes" },
+  { key: "mailsPending", label: "Courriers entrants non traités", color: "border-t-warn", href: "/courrier" },
+  { key: "inProgress", label: "Dossiers en cours", color: "border-t-violet", href: "/demandes?tab=en_cours" },
+  { key: "toDeliver", label: "Documents à délivrer", color: "border-t-ok", href: "/demandes?tab=pret_a_remettre" },
+  { key: "overdue", label: "Retards", color: "border-t-danger", href: "/demandes?retard=1" },
 ] as const;
 
 export default async function Dashboard() {
@@ -30,10 +30,9 @@ export default async function Dashboard() {
       <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-5">
         {CARDS.map((c) => (
           <Link key={c.key} href={c.href}>
-            <div className={`${c.color} relative h-full overflow-hidden rounded-2xl p-4 text-white shadow-sm transition-transform hover:-translate-y-0.5`}>
-              <c.icon className="absolute -right-2 -top-2 size-16 opacity-15" />
-              <p className="text-3xl font-bold">{d[c.key]}</p>
-              <p className="mt-1 text-xs font-medium leading-tight opacity-90 sm:text-sm">{c.label}</p>
+            <div className={`${c.color} h-full rounded-lg border border-slate-200 border-t-4 bg-white p-4 hover:bg-slate-50`}>
+              <p className="text-3xl font-semibold text-slate-900">{d[c.key]}</p>
+              <p className="mt-1 text-xs font-medium leading-tight text-slate-600 sm:text-sm">{c.label}</p>
             </div>
           </Link>
         ))}

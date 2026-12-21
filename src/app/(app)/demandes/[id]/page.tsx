@@ -75,7 +75,7 @@ export default async function RequestPage({ params, searchParams }: { params: Pr
             const done = row?.state === "done";
             const isCur = i === r.current_step && inCircuit;
             return (
-              <li key={i} className={cn("min-w-44 flex-1 rounded-xl border p-3 text-xs", done ? "border-green-200 bg-green-50" : isCur ? "border-brand bg-blue-50" : "border-slate-200")}>
+              <li key={i} className={cn("min-w-44 flex-1 rounded-md border p-3 text-xs", done ? "border-green-200 bg-green-50" : isCur ? "border-brand bg-blue-50" : "border-slate-200")}>
                 <div className="flex items-center gap-1.5 font-semibold">
                   {done ? <Check className="size-4 text-ok" /> : <Circle className={cn("size-4", isCur ? "text-brand" : "text-slate-300")} />}
                   <span>{i + 1}. {s.label}</span>
@@ -90,7 +90,7 @@ export default async function RequestPage({ params, searchParams }: { params: Pr
 
       <Card className="mb-4"><CardHeader><CardTitle>Actions</CardTitle></CardHeader><CardContent><RequestActions id={r.id} a={actions} /></CardContent></Card>
 
-      <div className="mb-4 flex gap-1 overflow-x-auto rounded-xl bg-white p-1 shadow-sm">
+      <div className="mb-4 flex gap-1 overflow-x-auto rounded-md bg-white p-1">
         {TABS.map(([k, l]) => (
           <Link key={k} href={`/demandes/${r.id}?tab=${k}`} className={cn("flex h-10 items-center whitespace-nowrap rounded-lg px-4 text-sm font-medium", tab === k ? "bg-brand text-white" : "text-slate-600 hover:bg-slate-100")}>
             {l}{k === "documents" && ` (${docs.length})`}{k === "commentaires" && ` (${comments.length})`}
@@ -135,7 +135,7 @@ export default async function RequestPage({ params, searchParams }: { params: Pr
           </ol>
           <h4 className="mt-8 mb-2 text-sm font-semibold">Avis par étape</h4>
           <ul className="space-y-2">{stepRows.filter((s) => s.state === "done" || s.decision).map((s) => (
-            <li key={s.id} className="rounded-xl bg-slate-50 p-3 text-sm"><b>{s.step_label}</b> — {s.decision === "favorable" ? "Avis favorable" : s.decision === "defavorable" ? "Avis défavorable" : "Compléments demandés"}
+            <li key={s.id} className="rounded-md bg-slate-50 p-3 text-sm"><b>{s.step_label}</b> — {s.decision === "favorable" ? "Avis favorable" : s.decision === "defavorable" ? "Avis défavorable" : "Compléments demandés"}
               <span className="text-slate-500"> · {s.agent_name} · {fmtDateTime(s.acted_at)}</span>{s.comment && <p className="mt-1 text-slate-700">« {s.comment} »</p>}</li>))}</ul>
         </CardContent></Card>
       )}
@@ -143,7 +143,7 @@ export default async function RequestPage({ params, searchParams }: { params: Pr
       {tab === "commentaires" && (
         <Card><CardContent className="space-y-5">
           {comments.length === 0 ? <EmptyState icon={MessageSquare} title="Aucun commentaire" text="Les échanges internes sur ce dossier apparaîtront ici." /> :
-            <ul className="space-y-3">{comments.map((c) => (<li key={c.id} className="rounded-xl bg-slate-50 p-3"><p className="text-sm">{c.comment}</p><p className="mt-1 text-xs text-slate-500">{c.agent_name} · {fmtDateTime(c.created_at)}</p></li>))}</ul>}
+            <ul className="space-y-3">{comments.map((c) => (<li key={c.id} className="rounded-md bg-slate-50 p-3"><p className="text-sm">{c.comment}</p><p className="mt-1 text-xs text-slate-500">{c.agent_name} · {fmtDateTime(c.created_at)}</p></li>))}</ul>}
           <CommentBox requestId={r.id} />
         </CardContent></Card>
       )}
