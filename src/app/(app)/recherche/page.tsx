@@ -17,7 +17,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
   return (
     <>
       <PageHeader title="Recherche" subtitle={q ? `Résultats pour « ${q} »` : "Saisissez un terme dans la barre de recherche"} />
-      {!q || rs.length + ms.length + ds.length === 0 ? <EmptyState icon={SearchX} title="Aucun résultat" text="Essayez une référence (NZA-DC-…), un nom, un type de démarche ou un statut." /> : (
+      {!q || rs.length + ms.length + ds.length === 0 ? <EmptyState icon={SearchX} title="Aucun résultat" text="Essayez une référence (TEH-DC-…), un nom, un type de démarche ou un statut." /> : (
         <div className="space-y-4">
           {rs.length > 0 && <Card><CardHeader><CardTitle>Demandes ({rs.length})</CardTitle></CardHeader><CardContent><ul className="divide-y divide-slate-100">{rs.slice(0, 30).map((r) => (
             <li key={r.id}><Link href={`/demandes/${r.id}`} className="flex flex-wrap items-center gap-3 py-2.5 hover:bg-slate-50"><span className="font-mono text-sm font-semibold text-brand">{r.reference}</span><span className="flex-1 text-sm">{r.type?.label} — {fullName(r.citizen)}</span><StatusBadge status={r.status} /></Link></li>))}</ul></CardContent></Card>}

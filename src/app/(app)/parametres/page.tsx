@@ -36,7 +36,7 @@ export default async function SettingsPage({ searchParams }: { searchParams: Pro
         {tab === "modeles" && <TemplatesPanel templates={templates.map((t) => ({ id: t.id, code: t.code, name: t.name, title: t.title, body: t.body, active: t.active }))} />}
         {tab === "securite" && <SecurityPanel s={pub} />}
         {tab === "audit" && <AuditTable rows={audit.map((a) => ({ id: a.id, at: a.created_at, action: a.action, entity: a.entity, ref: a.entity_ref, agent: a.agent_name, device: a.device }))} />}
-        {tab === "donnees" && <DataPanel demoLoaded={settings.demo_loaded} mode={dbMode()} />}
+        {tab === "donnees" && <DataPanel mode={dbMode()} />}
       </div>
     </>
   );

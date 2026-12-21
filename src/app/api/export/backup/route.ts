@@ -23,8 +23,8 @@ export async function GET(req: NextRequest) {
         XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(rows), t.slice(0, 31));
       }
       const buf = XLSX.write(wb, { type: "buffer", bookType: "xlsx" }) as Buffer;
-      return fileResponse(buf, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", `nzahia-sauvegarde-${stamp}.xlsx`, true);
+      return fileResponse(buf, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", `tehini-sauvegarde-${stamp}.xlsx`, true);
     }
-    return fileResponse(Buffer.from(JSON.stringify({ exported_at: new Date().toISOString(), tables: data }, null, 2)), "application/json", `nzahia-sauvegarde-${stamp}.json`, true);
+    return fileResponse(Buffer.from(JSON.stringify({ exported_at: new Date().toISOString(), tables: data }, null, 2)), "application/json", `tehini-sauvegarde-${stamp}.json`, true);
   } catch (e) { return apiError(e); }
 }

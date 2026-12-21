@@ -1,11 +1,11 @@
 "use client";
 import * as React from "react";
-import { Database, Download, FileSpreadsheet, FlaskConical, ImageUp, Plus, ShieldAlert, Trash2 } from "lucide-react";
-import { loadDemoData, saveGeneral, savePin, saveRequestType, saveService, saveTemplate } from "@/app/actions/admin";
+import { Database, Download, FileSpreadsheet, ImageUp, Plus, ShieldAlert, Trash2 } from "lucide-react";
+import { saveGeneral, savePin, saveRequestType, saveService, saveTemplate } from "@/app/actions/admin";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Field, Input, Select, Textarea } from "@/components/ui/form";
-import { ConfirmButton, useRun, useToast } from "@/components/ui/feedback";
+import { useRun, useToast } from "@/components/ui/feedback";
 import { ROLES } from "@/lib/constants";
 import type { CircuitStep, Role } from "@/lib/db/types";
 import type { AppSettings } from "@/lib/settings";
@@ -24,7 +24,7 @@ export function GeneralPanel({ s }: { s: Pub }) {
         <Field label="Nom de la commune"><Input value={v.commune_name} onChange={set("commune_name")} /></Field>
         <Field label="En-tête des documents officiels" hint="Une ligne par ligne d'en-tête." className="sm:col-span-2"><Textarea value={v.commune_header} onChange={set("commune_header")} /></Field>
         <Field label="Nom du Maire (sous la signature)"><Input value={v.mayor_name} onChange={set("mayor_name")} /></Field>
-        <Field label="Préfixe des références" hint="Ex. NZA → NZA-DC-2026-001"><Input value={v.ref_prefix} onChange={set("ref_prefix")} /></Field>
+        <Field label="Préfixe des références" hint="Ex. TEH → TEH-DC-2026-001"><Input value={v.ref_prefix} onChange={set("ref_prefix")} /></Field>
         <Field label="Adresse de la mairie"><Input value={v.address} onChange={set("address")} /></Field>
         <Field label="Téléphone"><Input value={v.phone} onChange={set("phone")} /></Field>
         <Field label="URL publique de l'application" hint="Utilisée dans les QR codes (suivi et vérification). Laissez vide pour la détecter automatiquement." className="sm:col-span-2"><Input value={v.public_base_url} onChange={set("public_base_url")} placeholder="https://nzahia.vercel.app" /></Field>
@@ -166,8 +166,7 @@ export function TemplatesPanel({ templates }: { templates: Tpl[] }) {
   );
 }
 
-export function DataPanel({ demoLoaded, mode }: { demoLoaded: boolean; mode: string }) {
-  const { run, pending } = useRun();
+export function DataPanel({ mode }: { mode: string }) {
   return (
     <div className="space-y-4">
       <Card><CardHeader><CardTitle>Sauvegarde et données</CardTitle></CardHeader>
@@ -176,10 +175,8 @@ export function DataPanel({ demoLoaded, mode }: { demoLoaded: boolean; mode: str
           <div className="flex flex-wrap gap-2">
             <a href="/api/export/backup?format=json"><Button variant="outline"><Download /> Sauvegarde complète (JSON)</Button></a>
             <a href="/api/export/backup?format=xlsx"><Button variant="outline"><FileSpreadsheet /> Sauvegarde Excel</Button></a>
-            <ConfirmButton variant="warn" pending={pending} disabled={demoLoaded} title="Charger les données de démonstration ?" message="Des profils, demandes et courriers fictifs seront ajoutés à la base. À n'utiliser que pour une démonstration ou un test."
-              confirmLabel="Charger" onConfirm={() => run(() => loadDemoData(), "Données de démonstration chargées")}><FlaskConical /> {demoLoaded ? "Démonstration déjà chargée" : "Charger des données de démonstration"}</ConfirmButton>
           </div>
-          <p className="text-xs text-slate-500">Les fichiers joints restent dans le bucket Supabase Storage « nzahia-files » (à sauvegarder depuis le tableau de bord Supabase).</p>
+          <p className="text-xs text-slate-500">Les fichiers joints restent dans le bucket Supabase Storage « tehini-files » (à sauvegarder depuis le tableau de bord Supabase).</p>
         </CardContent></Card>
       <Card className="border-amber-300 bg-amber-50"><CardContent className="flex gap-3 text-sm text-amber-900">
         <ShieldAlert className="mt-0.5 size-5 shrink-0" />

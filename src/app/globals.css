@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-/* Palette institutionnelle N'ZAHIA */
+/* Palette institutionnelle */
 @theme inline {
   --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
   --color-brand: #1e40af;

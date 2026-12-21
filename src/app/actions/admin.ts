@@ -7,7 +7,6 @@ import { safe } from "@/lib/action";
 import { requireSession, hashPin, setUnlocked } from "@/lib/session";
 import { audit } from "@/lib/audit";
 import { saveSettings, getSettings } from "@/lib/settings";
-import { seedDemo } from "@/lib/demo";
 
 const Role = z.enum(["accueil", "agent", "chef", "sg", "maire", "admin"]);
 
@@ -128,18 +127,5 @@ export async function savePin(input: { enabled: boolean; pin?: string; minutes: 
     if (input.enabled) await setUnlocked(); // l'administrateur qui vient de définir le PIN reste connecté sur cet appareil
     await audit(s, "parametres", "parametres", null, "pin", { enabled: input.enabled });
     revalidatePath("/", "layout");
-  });
-}
-
-export async function loadDemoData() {
-  return safe(async () => {
-    const s = await requireSession("manageSettings");
-    const cur = await getSettings();
-    if (cur.demo_loaded) throw new Error("Les données de démonstration ont déjà été chargées.");
-    const n = await seedDemo(s.agent.id);
-    await saveSettings({ demo_loaded: true }, s.agent.id);
-    await audit(s, "parametres", "parametres", null, "demo", { demandes: n });
-    revalidatePath("/", "layout");
-    return { demandes: n };
   });
 }

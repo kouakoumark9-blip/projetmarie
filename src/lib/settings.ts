@@ -16,24 +16,22 @@ export interface AppSettings {
   pin_enabled: boolean;
   pin_hash: string;
   pin_minutes: number;
-  demo_loaded: boolean;
 }
 
 export const DEFAULT_SETTINGS: AppSettings = {
-  app_name: "N'ZAHIA – Mairie de Téhini",
+  app_name: "Mairie de Téhini",
   commune_name: "Commune de Téhini",
   commune_header: "RÉPUBLIQUE DE CÔTE D'IVOIRE\nUnion – Discipline – Travail\nRégion du Bounkani – Commune de Téhini",
   mayor_name: "",
   address: "",
   phone: "",
-  ref_prefix: "NZA",
+  ref_prefix: "TEH",
   public_base_url: "",
   logo_path: "",
   signature_path: "",
   pin_enabled: false,
   pin_hash: "",
   pin_minutes: 5,
-  demo_loaded: false,
 };
 
 export async function getSettings(): Promise<AppSettings> {

@@ -1,5 +1,5 @@
 -- =====================================================================
--- N'ZAHIA – Mairie de Téhini : schéma Supabase (PostgreSQL) — Phase 1
+-- Mairie de Téhini : schéma Supabase (PostgreSQL) — Phase 1
 -- À exécuter dans Supabase > SQL Editor (une seule fois).
 --
 -- SÉCURITÉ : RLS activé sur toutes les tables et AUCUNE politique n'est
@@ -97,7 +97,7 @@ create table public.requests (
   updated_at    timestamptz not null default now(),
   created_by    uuid,
   deleted_at    timestamptz,
-  reference     text not null,                 -- ex. NZA-DC-2026-001
+  reference     text not null,                 -- ex. TEH-DC-2026-001
   year          int  not null,
   seq           int  not null,
   citizen_id    uuid not null references public.citizens(id),
@@ -144,7 +144,7 @@ create table public.mails (
   created_by     uuid,
   deleted_at     timestamptz,
   direction      text not null check (direction in ('entrant','sortant')),
-  reference      text not null,                -- NZA-CE-2026-001 (entrant) / NZA-CS-2026-001 (sortant)
+  reference      text not null,                -- TEH-CE-2026-001 (entrant) / TEH-CS-2026-001 (sortant)
   year           int  not null,
   seq            int  not null,
   mail_date      date not null,
@@ -174,9 +174,9 @@ create table public.documents (
   mail_id           uuid references public.mails(id),
   service_id        uuid references public.services(id),
   year              int  not null,
-  reference         text,                      -- n° du document officiel (NZA-DOC-2026-001)
+  reference         text,                      -- n° du document officiel (TEH-DOC-2026-001)
   verification_code text,                      -- code du QR de vérification
-  storage_path      text,                      -- chemin dans le bucket « nzahia-files »
+  storage_path      text,                      -- chemin dans le bucket « tehini-files »
   mime              text,
   size              bigint,
   template_id       uuid references public.document_templates(id),
@@ -247,7 +247,7 @@ end $$;
 do $$
 begin
   if to_regnamespace('storage') is not null then
-    insert into storage.buckets (id, name, public) values ('nzahia-files', 'nzahia-files', false)
+    insert into storage.buckets (id, name, public) values ('tehini-files', 'tehini-files', false)
     on conflict (id) do update set public = false;
     -- Aucune politique sur storage.objects : seul le serveur (clé service) accède aux fichiers.
   end if;

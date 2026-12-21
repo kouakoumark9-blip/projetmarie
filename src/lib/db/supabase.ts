@@ -3,7 +3,7 @@ import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import type { DbAdapter, Query } from "./adapter";
 import type { Tables } from "./types";
 
-const BUCKET = "nzahia-files";
+const BUCKET = "tehini-files";
 const PAGE = 1000;
 
 /** Adaptateur Supabase (clé service, côté serveur uniquement). */

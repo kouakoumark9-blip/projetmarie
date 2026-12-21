@@ -18,7 +18,7 @@ const UNLOCK_COOKIE = "nz_unlock";
 
 export interface Session { agent: Agent; locked: boolean }
 
-const secret = () => process.env.APP_SECRET || process.env.SUPABASE_SERVICE_ROLE_KEY || "nzahia-dev-secret";
+const secret = () => process.env.APP_SECRET || process.env.SUPABASE_SERVICE_ROLE_KEY || "tehini-dev-secret";
 const sign = (v: string) => createHmac("sha256", secret()).update(v).digest("hex");
 
 export function hashPin(pin: string): string {
