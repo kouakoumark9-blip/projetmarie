@@ -83,6 +83,7 @@ export interface RequestRow extends BaseRow {
   delivered_by: string | null;
   closed_at: string | null;
   archived: boolean;
+  assigned_to: string | null;
 }
 
 /** Étapes du circuit, commentaires et événements d'un dossier. */

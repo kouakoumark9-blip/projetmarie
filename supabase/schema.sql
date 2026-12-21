@@ -114,7 +114,8 @@ create table public.requests (
   delivered_at  timestamptz,
   delivered_by  uuid,
   closed_at     timestamptz,
-  archived      boolean not null default false
+  archived      boolean not null default false,
+  assigned_to   uuid references public.agents(id)   -- agent chargé du dossier
 );
 
 -- Étapes du circuit, commentaires et événements de suivi d'un dossier

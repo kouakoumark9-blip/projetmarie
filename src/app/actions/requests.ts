@@ -56,7 +56,7 @@ export async function createRequest(input: NewRequestInput) {
       status: guichetAuto ? start.status : "recu",
       subject: nn(v.subject), description: nn(v.description),
       current_step: guichetAuto ? start.current_step : 0,
-      tracking_code: randomCode(10), delivered_at: null, delivered_by: null, closed_at: null, archived: false,
+      tracking_code: randomCode(10), delivered_at: null, delivered_by: null, closed_at: null, archived: false, assigned_to: null,
     } as Partial<RequestRow>), s.agent.id) as RequestRow;
 
     const now = new Date().toISOString();
@@ -229,5 +229,24 @@ export async function archiveDocument(docId: string, archived: boolean) {
     await db().update("documents", d.id, { archived });
     await audit(s, "archivage", "document", d.id, d.reference ?? d.name, { archived });
     revalidatePath("/documents"); if (d.request_id) revalidatePath(`/demandes/${d.request_id}`);
+  });
+}
+
+const ASSIGNERS = ["chef", "sg", "maire", "admin"];
+
+/** « Prendre en charge » (soi-même) ou « Affecter à un utilisateur » (chef de service et au-dessus). */
+export async function assignRequest(requestId: string, agentId: string | null) {
+  return safe(async () => {
+    const s = await requireSession();
+    const req = await db().get("requests", requestId);
+    if (!req) throw new Error("Dossier introuvable.");
+    const target = agentId ? await db().get("agents", agentId) : null;
+    if (agentId && !target) throw new Error("Agent introuvable.");
+    const self = agentId === s.agent.id;
+    if (!self && !ASSIGNERS.includes(s.agent.role)) throw new Error("Seul un chef de service ou un profil supérieur peut affecter un dossier à un autre agent.");
+    await db().update("requests", req.id, { assigned_to: agentId });
+    await event(req.id, s.agent.id, s.agent.name, target ? (self ? "Dossier pris en charge" : `Dossier affecté à ${target.name}`) : "Affectation retirée");
+    await audit(s, "modification", "demande", req.id, req.reference, { action: "affectation", agent: target?.name ?? null });
+    revalidatePath(`/demandes/${req.id}`); revalidatePath("/demandes");
   });
 }

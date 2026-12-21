@@ -16,9 +16,11 @@ import { RequestActions, type AvailableActions } from "@/components/request-acti
 import { DocList } from "@/components/doc-list";
 import { DocUpload } from "@/components/doc-upload";
 import { CommentBox } from "@/components/comment-box";
+import { AssignBar } from "@/components/assign-bar";
+import { DocPreview } from "@/components/doc-preview";
 import { cn, fmtDate, fmtDateTime, fullName, todayISO } from "@/lib/utils";
 
-const TABS = [["infos", "Informations"], ["documents", "Documents"], ["suivi", "Suivi"], ["commentaires", "Commentaires"]] as const;
+const TABS = [["infos", "Informations"], ["documents", "Documents"], ["commentaires", "Échanges"], ["suivi", "Historique"]] as const;
 
 export default async function RequestPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ tab?: string }> }) {
   const { id } = await params;
@@ -27,11 +29,13 @@ export default async function RequestPage({ params, searchParams }: { params: Pr
   const role = session.agent.role;
   const r = await db().get("requests", id);
   if (!r) notFound();
-  const [citizen, ref, steps, docs] = await Promise.all([
+  const [citizen, ref, steps, docs, agents] = await Promise.all([
     db().get("citizens", r.citizen_id), loadRefData(),
     db().select("request_steps", { eq: { request_id: id }, order: { col: "created_at", asc: true } }),
     db().select("documents", { eq: { request_id: id }, order: { col: "created_at", asc: false } }),
+    db().select("agents", { order: { col: "name", asc: true } }),
   ]);
+  const assignee = agents.find((a) => a.id === r.assigned_to);
   const type = ref.typeById.get(r.type_id);
   await audit(session, "consultation", "demande", r.id, r.reference);
   const circuit = type?.circuit ?? [];
@@ -88,18 +92,27 @@ export default async function RequestPage({ params, searchParams }: { params: Pr
         </ol>
       </CardContent></Card>
 
-      <Card className="mb-4"><CardHeader><CardTitle>Actions</CardTitle></CardHeader><CardContent><RequestActions id={r.id} a={actions} /></CardContent></Card>
+      <div className="mb-4 grid gap-4 md:grid-cols-2">
+        <Card><CardHeader><CardTitle>Affecter</CardTitle></CardHeader><CardContent className="space-y-2">
+          <p className="text-sm">Dossier chargé à : <b>{assignee ? assignee.name : "personne (non affecté)"}</b></p>
+          <AssignBar requestId={r.id} meId={session.agent.id} assignedTo={r.assigned_to} canAssignOthers={["chef", "sg", "maire", "admin"].includes(role)} agents={agents.filter((a) => a.active !== false).map((a) => ({ id: a.id, name: a.name }))} />
+        </CardContent></Card>
+        <Card><CardHeader><CardTitle>Traiter</CardTitle></CardHeader><CardContent><RequestActions id={r.id} a={actions} /></CardContent></Card>
+      </div>
 
-      <div className="mb-4 flex gap-1 overflow-x-auto rounded-md bg-white p-1">
+      <div className="grid gap-4 xl:grid-cols-2">
+      <div className="min-w-0">
+      <div className="flex gap-1 overflow-x-auto border-b border-slate-300">
         {TABS.map(([k, l]) => (
-          <Link key={k} href={`/demandes/${r.id}?tab=${k}`} className={cn("flex h-10 items-center whitespace-nowrap rounded-lg px-4 text-sm font-medium", tab === k ? "bg-brand text-white" : "text-slate-600 hover:bg-slate-100")}>
+          <Link key={k} href={`/demandes/${r.id}?tab=${k}`} className={cn("flex h-10 items-center whitespace-nowrap rounded-t-md px-4 text-sm font-semibold", tab === k ? "bg-marine text-white" : "bg-slate-200 text-marine hover:bg-slate-300")}>
             {l}{k === "documents" && ` (${docs.length})`}{k === "commentaires" && ` (${comments.length})`}
           </Link>
         ))}
       </div>
+      <div className="mt-4">
 
       {tab === "infos" && (
-        <div className="grid gap-4 md:grid-cols-2">
+        <div className="grid gap-4">
           <Card><CardHeader><CardTitle>Citoyen</CardTitle></CardHeader><CardContent><Dl rows={[
             ["Nom complet", fullName(citizen)], ["Contact", citizen?.phone || citizen?.email || "—"],
             ["Pièce d'identité", [citizen?.id_type, citizen?.id_number].filter(Boolean).join(" ") || "—"],
@@ -109,7 +122,7 @@ export default async function RequestPage({ params, searchParams }: { params: Pr
             ["Démarche", type?.label ?? "—"], ["Service responsable", r.service_id ? ref.serviceById.get(r.service_id)?.name ?? "—" : "—"],
             ["Priorité", <PriorityBadge key="p" priority={r.priority} />], ["Déposée le", fmtDateTime(r.created_at)],
             ["Échéance", fmtDate(r.due_date)], ["Objet", r.subject || "—"], ["Description", r.description || "—"],
-            ["Remise le", r.delivered_at ? fmtDateTime(r.delivered_at) : "—"],
+            ["Affecté à", assignee?.name ?? "—"], ["Remise le", r.delivered_at ? fmtDateTime(r.delivered_at) : "—"],
             ["Suivi public", <a key="t" className="inline-flex items-center gap-1 text-brand hover:underline" href={`/suivi/${r.tracking_code}`} target="_blank"><QrCode className="size-4" />Page de suivi</a>]]} /></CardContent></Card>
         </div>
       )}
@@ -147,6 +160,10 @@ export default async function RequestPage({ params, searchParams }: { params: Pr
           <CommentBox requestId={r.id} />
         </CardContent></Card>
       )}
+      </div>
+      </div>
+      <div className="min-w-0 xl:sticky xl:top-20 xl:self-start"><DocPreview docs={docs.map((d) => ({ id: d.id, name: d.name, mime: d.mime }))} /></div>
+      </div>
     </>
   );
 }

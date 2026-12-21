@@ -16,7 +16,11 @@ import { useRun } from "@/components/ui/feedback";
 const NAV_GROUPS: { title: string; icon: React.ElementType; items: { href: string; label: string; module: Module }[] }[] = [
   { title: "Accueil", icon: LayoutDashboard, items: [{ href: "/", label: "Tableau de bord", module: "dashboard" }] },
   { title: "Mes dossiers", icon: FolderOpen, items: [
-    { href: "/demandes", label: "Demandes citoyennes", module: "demandes" },
+    { href: "/demandes?vue=affectes", label: "Mes dossiers affectés", module: "demandes" },
+    { href: "/demandes?vue=suivis", label: "Mes dossiers suivis", module: "demandes" },
+    { href: "/demandes?vue=retard", label: "Dossiers en retard", module: "demandes" },
+    { href: "/demandes?vue=clos", label: "Dossiers clos", module: "demandes" },
+    { href: "/demandes", label: "Toutes les demandes", module: "demandes" },
     { href: "/dossiers", label: "Dossiers", module: "dossiers" },
     { href: "/documents", label: "Documents / GED", module: "documents" },
   ] },
@@ -60,7 +64,7 @@ export function Shell({ appName, logoUrl, agents, activeId, modules, pinEnabled,
   }, [pinEnabled, pinMinutes, router]);
 
   const groups = NAV_GROUPS.map((g) => ({ ...g, items: g.items.filter((n) => modules.includes(n.module)) })).filter((g) => g.items.length);
-  const isActive = (href: string) => (href === "/" ? path === "/" : path.startsWith(href));
+  const isActive = (href: string) => (href.includes("?") ? false : href === "/" ? path === "/" : path.startsWith(href));
 
   const sidebar = (
     <nav className="flex h-full flex-col border-r border-slate-300 bg-white text-slate-800">
