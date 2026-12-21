@@ -122,12 +122,12 @@ export function Shell({ appName, logoUrl, agents, activeId, modules, pinEnabled,
 
   return (
     <div className="min-h-screen">
-      <header className="no-print fixed inset-x-0 top-0 z-30 flex h-14 items-center gap-3 border-b-4 border-green-700 bg-marine px-3 text-slate-950 sm:px-4">
+      <header className="no-print fixed inset-x-0 top-0 z-30 flex h-14 items-center gap-3 border-b-4 border-emblem-orange bg-white shadow-sm px-3 text-slate-950 sm:px-4">
         <button className="grid size-10 place-items-center rounded hover:bg-black/10 lg:hidden" onClick={() => setOpen(!open)} aria-label="Menu">
           {open ? <X className="size-5" /> : <Menu className="size-5" />}
         </button>
         <Link href="/" className="flex shrink-0 items-center gap-2.5">
-          <Brand logoUrl={logoUrl} size={56} />
+          <Brand logoUrl={logoUrl} size={76} />
           <span className="hidden text-lg font-bold leading-tight sm:block">{appName}</span>
         </Link>
         <form className="relative ml-2 min-w-0 flex-1 sm:max-w-md" onSubmit={(e) => { e.preventDefault(); if (q.trim()) router.push(`/recherche?q=${encodeURIComponent(q.trim())}`); }}>
