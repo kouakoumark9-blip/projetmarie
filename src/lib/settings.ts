@@ -7,6 +7,7 @@ export interface AppSettings {
   commune_name: string;
   commune_header: string; // lignes d'en-tête des documents (une par ligne)
   mayor_name: string;
+  visas: string; // visas juridiques des arrêtés / délibérations (un par ligne)
   address: string;
   phone: string;
   ref_prefix: string;
@@ -23,6 +24,7 @@ export const DEFAULT_SETTINGS: AppSettings = {
   commune_name: "Commune de Téhini",
   commune_header: "RÉPUBLIQUE DE CÔTE D'IVOIRE\nUnion – Discipline – Travail\nRégion du Bounkani – Commune de Téhini",
   mayor_name: "",
+  visas: "",
   address: "",
   phone: "",
   ref_prefix: "TEH",

@@ -229,10 +229,13 @@ create table public.records (
   amount      numeric,
   status      text not null,
   notes       text,
-  data        jsonb not null default '{}'::jsonb
+  data        jsonb not null default '{}'::jsonb,
+  verif_code  text,                          -- QR d'authentification (créé à la 1re délivrance)
+  issued_at   timestamptz
 );
 create unique index records_kind_year_seq_uq on public.records (kind, year, seq);
 create unique index records_reference_uq     on public.records (reference);
+create unique index records_verif_uq on public.records (verif_code) where verif_code is not null;
 create index records_kind_idx                on public.records (kind, entry_date desc);
 
 create unique index requests_year_seq_uq   on public.requests (year, seq);

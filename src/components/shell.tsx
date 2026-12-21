@@ -38,6 +38,7 @@ const NAV_GROUPS: { title: string; icon: React.ElementType; items: NavItem[] }[]
   })),
   { title: "Pilotage", icon: BarChart3, items: [{ href: "/rapports", label: "Rapports", module: "rapports" }] },
   { title: "Administration", icon: Settings, items: [
+    { href: "/citoyen", label: "Portail citoyen", module: "dashboard" },
     { href: "/agents", label: "Agents & rôles", module: "agents" },
     { href: "/parametres", label: "Paramètres", module: "parametres" },
   ] },
@@ -103,7 +104,7 @@ export function Shell({ appName, logoUrl, agents, activeId, modules, pinEnabled,
                       {g.items.map((n) => (
                         <li key={n.href}>
                           <Link href={n.href} onClick={() => setOpen(false)}
-                            className={cn("block border-l-4 py-1.5 pl-10 pr-3 text-sm", isActive(n.href) ? "border-marine bg-slate-100 font-semibold text-marine" : "border-transparent text-brand hover:bg-slate-50")}>
+                            className={cn("block border-l-4 py-1.5 pl-10 pr-3 text-[0.44rem]", isActive(n.href) ? "border-marine bg-slate-100 font-semibold text-marine" : "border-transparent text-brand hover:bg-slate-50")}>
                             {n.label}
                           </Link>
                         </li>

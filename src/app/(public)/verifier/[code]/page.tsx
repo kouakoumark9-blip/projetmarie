@@ -2,6 +2,7 @@ import { db } from "@/lib/db";
 import { getSettings } from "@/lib/settings";
 import { ensureBootstrap } from "@/lib/bootstrap";
 import { fmtDate } from "@/lib/utils";
+import { registreByKind } from "@/lib/registres";
 import { BadgeCheck, ShieldX } from "lucide-react";
 
 export const dynamic = "force-dynamic";
@@ -12,6 +13,7 @@ export default async function VerifyPage({ params }: { params: Promise<{ code: s
   await ensureBootstrap();
   const settings = await getSettings();
   const doc = (await db().select("documents", { eq: { verification_code: code }, limit: 1 }))[0];
+  const rec = doc ? null : (await db().select("records", { eq: { verif_code: code }, limit: 1 }))[0];
   const req = doc?.request_id ? await db().get("requests", doc.request_id) : null;
   const cit = req ? await db().get("citizens", req.citizen_id) : null;
   const mask = (s?: string) => (s ? `${s[0]}${"*".repeat(Math.max(2, s.length - 1))}` : "—");
@@ -19,7 +21,17 @@ export default async function VerifyPage({ params }: { params: Promise<{ code: s
     <main className="mx-auto grid min-h-screen max-w-md place-items-center p-4">
       <div className="w-full rounded-lg bg-white p-6 text-center">
         <p className="text-xs font-semibold uppercase tracking-wider text-brand">{settings.commune_name}</p>
-        {doc ? (<>
+        {rec ? (<>
+          <BadgeCheck className="mx-auto mt-4 size-14 text-ok" />
+          <h1 className="mt-2 text-lg font-bold text-ok">Document authentique</h1>
+          <dl className="mt-4 space-y-2 text-left text-sm">
+            <div className="flex justify-between"><dt className="text-slate-500">N° du document</dt><dd className="font-mono font-semibold">{rec.reference}</dd></div>
+            <div className="flex justify-between"><dt className="text-slate-500">Délivré le</dt><dd>{fmtDate(rec.issued_at ?? rec.created_at)}</dd></div>
+            <div className="flex justify-between"><dt className="text-slate-500">Type</dt><dd>{registreByKind(rec.kind)?.menu ?? "—"}</dd></div>
+            <div className="flex justify-between"><dt className="text-slate-500">Titulaire</dt><dd>{rec.party ? mask(rec.party.split(" ")[0]) : "—"}</dd></div>
+          </dl>
+          <p className="mt-4 text-xs text-slate-400">Comparez ces informations avec le document présenté.</p>
+        </>) : doc ? (<>
           <BadgeCheck className="mx-auto mt-4 size-14 text-ok" />
           <h1 className="mt-2 text-lg font-bold text-ok">Document authentique</h1>
           <dl className="mt-4 space-y-2 text-left text-sm">

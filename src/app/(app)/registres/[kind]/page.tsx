@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
-import { Download, Pencil, Plus, ScrollText, Search } from "lucide-react";
+import { Download, FileText, MessageCircle, Pencil, Plus, Printer, ScrollText, Search } from "lucide-react";
 import { db } from "@/lib/db";
 import { getSession } from "@/lib/session";
 import { can, canSee } from "@/lib/permissions";
@@ -12,6 +12,9 @@ import { EmptyState, PageHeader } from "@/components/ui/empty";
 import { RegistreForm } from "@/components/registre-form";
 import { RegistreDelete } from "@/components/registre-delete";
 import { fmtDate, fmtFcfa, todayISO } from "@/lib/utils";
+import { baseUrl } from "@/lib/session";
+import { DOCS } from "@/lib/pdf/records";
+import { getSettings } from "@/lib/settings";
 
 export default async function RegistrePage({ params, searchParams }: { params: Promise<{ kind: string }>; searchParams: Promise<Record<string, string | undefined>> }) {
   const { kind } = await params;
@@ -27,10 +30,24 @@ export default async function RegistrePage({ params, searchParams }: { params: P
   const showForm = sp.nouveau === "1" || !!editing;
   const total = def.amountLabel ? rows.reduce((t, r) => t + (r.amount ?? 0), 0) : 0;
   const firstField = def.fields[0];
+  const docs = DOCS[kind] ?? [];
+  const [base, settings] = await Promise.all([baseUrl(), getSettings()]);
+  const wa = (r: (typeof rows)[number]) => {
+    const m = `${r.party ?? ""} ${r.data.contact ?? ""}`.match(/(\+?\d[\d ]{7,14}\d)/);
+    if (!m) return null;
+    let n = m[1].replace(/\s/g, "");
+    if (!n.startsWith("+") && !n.startsWith("225")) n = `225${n}`;
+    const txt = `${settings.commune_name} : votre dossier ${r.reference} (${def.menu}) est au statut « ${r.status} ».${r.verif_code ? ` Vérification : ${base}/verifier/${r.verif_code}` : ""}`;
+    return `https://wa.me/${n.replace("+", "")}?text=${encodeURIComponent(txt)}`;
+  };
 
   return (
     <>
       <PageHeader title={def.title} subtitle={def.subtitle}>
+        {def.module === "recettes" && <>
+          <a href="/api/pdf/brouillard" target="_blank"><Button variant="outline"><Printer /> Brouillard de caisse du jour</Button></a>
+          <a href={`/api/pdf/brouillard?mois=${todayISO().slice(0, 7)}${kind === "marches" ? "&kind=marches" : ""}`} target="_blank"><Button variant="outline"><Printer /> Bilan du mois</Button></a>
+        </>}
         <a href={`/api/export/registre/${kind}`}><Button variant="outline"><Download /> Excel</Button></a>
         <Link href={`/registres/${kind}?nouveau=1`}><Button size="lg"><Plus /> Nouvelle entrée</Button></Link>
       </PageHeader>
@@ -69,6 +86,10 @@ export default async function RegistrePage({ params, searchParams }: { params: P
                   {def.amountLabel && <td className="px-4 py-3 text-right whitespace-nowrap">{r.amount != null ? fmtFcfa(r.amount) : "—"}</td>}
                   <td className="px-4 py-3"><span className="rounded bg-slate-100 px-2 py-0.5 text-xs font-medium">{r.status}</span></td>
                   <td className="px-4 py-3 whitespace-nowrap text-right">
+                    {docs.map((d) => (
+                      <a key={d.key} href={`/api/pdf/record/${r.id}?doc=${encodeURIComponent(d.key)}`} target="_blank" title={d.label} className="inline-grid size-9 place-items-center rounded text-brand hover:bg-slate-100"><FileText className="size-4" /></a>
+                    ))}
+                    {wa(r) && <a href={wa(r)!} target="_blank" rel="noreferrer" title="Prévenir par WhatsApp" className="inline-grid size-9 place-items-center rounded text-ok hover:bg-slate-100"><MessageCircle className="size-4" /></a>}
                     <Link href={`/registres/${kind}?edit=${r.id}`} title="Modifier" className="inline-grid size-9 place-items-center rounded hover:bg-slate-100"><Pencil className="size-4" /></Link>
                     {can(agent.role, "archive") && <RegistreDelete kind={kind} id={r.id} reference={r.reference} />}
                   </td>

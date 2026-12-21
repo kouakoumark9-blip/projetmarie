@@ -178,6 +178,9 @@ export interface RecordRow extends BaseRow {
   status: string;
   notes: string | null;
   data: Record<string, string>;
+  /** Code du QR d'authentification, créé à la première délivrance d'un document. */
+  verif_code: string | null;
+  issued_at: string | null;
 }
 
 export interface Tables {

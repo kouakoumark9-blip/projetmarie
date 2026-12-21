@@ -14,7 +14,7 @@ import { useRouter } from "next/navigation";
 type Pub = Omit<AppSettings, "pin_hash">;
 
 export function GeneralPanel({ s }: { s: Pub }) {
-  const [v, setV] = React.useState({ app_name: s.app_name, commune_name: s.commune_name, commune_header: s.commune_header, mayor_name: s.mayor_name, address: s.address, phone: s.phone, ref_prefix: s.ref_prefix, public_base_url: s.public_base_url });
+  const [v, setV] = React.useState({ app_name: s.app_name, commune_name: s.commune_name, commune_header: s.commune_header, mayor_name: s.mayor_name, visas: s.visas, address: s.address, phone: s.phone, ref_prefix: s.ref_prefix, public_base_url: s.public_base_url });
   const { run, pending } = useRun();
   const set = (k: keyof typeof v) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => setV({ ...v, [k]: e.target.value });
   return (
@@ -24,6 +24,7 @@ export function GeneralPanel({ s }: { s: Pub }) {
         <Field label="Nom de la commune"><Input value={v.commune_name} onChange={set("commune_name")} /></Field>
         <Field label="En-tête des documents officiels" hint="Une ligne par ligne d'en-tête." className="sm:col-span-2"><Textarea value={v.commune_header} onChange={set("commune_header")} /></Field>
         <Field label="Nom du Maire (sous la signature)"><Input value={v.mayor_name} onChange={set("mayor_name")} /></Field>
+        <Field label="Visas juridiques des arrêtés et délibérations" hint="Un visa par ligne (« Vu la loi… »). À faire valider par le secrétariat général ou la tutelle." className="sm:col-span-2"><Textarea value={v.visas} onChange={set("visas")} /></Field>
         <Field label="Préfixe des références" hint="Ex. TEH → TEH-DC-2026-001"><Input value={v.ref_prefix} onChange={set("ref_prefix")} /></Field>
         <Field label="Adresse de la mairie"><Input value={v.address} onChange={set("address")} /></Field>
         <Field label="Téléphone"><Input value={v.phone} onChange={set("phone")} /></Field>

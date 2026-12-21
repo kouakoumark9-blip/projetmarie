@@ -95,7 +95,7 @@ export async function saveTemplate(input: z.infer<typeof TplIn>) {
 
 const GeneralIn = z.object({
   app_name: z.string().trim().min(2), commune_name: z.string().trim().min(2), commune_header: z.string().trim(),
-  mayor_name: z.string().trim(), address: z.string().trim(), phone: z.string().trim(),
+  mayor_name: z.string().trim(), visas: z.string().trim(), address: z.string().trim(), phone: z.string().trim(),
   ref_prefix: z.string().trim().min(2).max(8).regex(/^[A-Z0-9]+$/, "Préfixe : majuscules et chiffres"),
   public_base_url: z.string().trim(),
 });

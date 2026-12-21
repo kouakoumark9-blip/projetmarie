@@ -70,7 +70,7 @@ export const REGISTRES: RegistreDef[] = [
     subtitle: "Légalisation de signature, certification conforme, certificats de vie, d'entretien, de résidence, de célibat.",
     titleLabel: "Objet", partyLabel: "Demandeur", dateLabel: "Date de la demande", amountLabel: "Timbre / droits (FCFA)",
     statuses: ["Reçue", "En traitement", "Délivrée", "Rejetée"],
-    fields: [sel("nature", "Nature", ["Légalisation de signature", "Certification conforme", "Certificat de vie", "Certificat d'entretien", "Certificat de résidence", "Certificat de célibat"]), txt("piece", "Pièce d'identité présentée"), txt("nb_exemplaires", "Nombre d'exemplaires")] },
+    fields: [sel("nature", "Nature", ["Légalisation de signature", "Certification conforme", "Certificat de vie", "Certificat d'entretien", "Certificat de résidence", "Certificat de célibat", "Certificat de non-remariage", "Certificat de perte"]), txt("piece", "Pièce d'identité présentée"), txt("nb_exemplaires", "Nombre d'exemplaires")] },
 
   // ---------- 2. Finances et recettes ----------
   recette("marches", "MC", "Taxes sur les marchés", "Tickets journaliers ou mensuels des commerçants (places de marché, étals).",
@@ -82,14 +82,14 @@ export const REGISTRES: RegistreDef[] = [
   recette("transports", "TR", "Taxes sur les transports", "Stationnement des taxis communaux (wôrô-wôrô), gares routières et tricycles.",
     [sel("vehicule", "Véhicule", ["Taxi communal (wôrô-wôrô)", "Gare routière", "Tricycle", "Autre"]), txt("immatriculation", "Immatriculation"), txt("gare", "Gare / ligne")]),
   recette("timbres", "TI", "Vente de timbres municipaux", "Timbres fiscaux et communaux pour les démarches administratives.",
-    [sel("type_timbre", "Type", ["Timbre communal", "Timbre fiscal"]), num("quantite", "Quantité")], ["Vendu", "Reversé", "Annulé"]),
+    [sel("type_timbre", "Type", ["Timbre communal", "Timbre fiscal"]), num("quantite", "Quantité")], ["À encaisser", "Vendu", "Reversé", "Annulé"]),
 
   // ---------- 3. Technique, urbanisme et environnement ----------
   { kind: "urbanisme", pole: 3, module: "domaine", code: "UR", title: "Urbanisme et foncier", menu: "Urbanisme et foncier",
     subtitle: "Permis de construire (petits projets), certificat d'urbanisme, alignement, attestation villageoise, lotissement.",
     titleLabel: "Objet", partyLabel: "Demandeur", dateLabel: "Date d'enregistrement",
     statuses: ["Reçu", "En instruction", "Enquête de terrain", "Décidé", "Clos"],
-    fields: [sel("nature", "Nature", ["Permis de construire", "Certificat d'urbanisme", "Alignement", "Attestation villageoise", "Lotissement", "Litige foncier"]), txt("localisation", "Localisation / village"), txt("parcelle", "N° de lot / parcelle"), num("superficie", "Superficie (m²)")] },
+    fields: [sel("nature", "Nature", ["Permis de construire", "Certificat d'urbanisme", "Alignement", "Attestation villageoise", "Attestation d'attribution de lot", "Lotissement", "Litige foncier"]), txt("localisation", "Localisation / village"), txt("parcelle", "N° de lot / parcelle"), num("superficie", "Superficie (m²)")] },
   { kind: "voirie", pole: 3, module: "technique", code: "VO", title: "Voirie et réseaux", menu: "Voirie et réseaux",
     subtitle: "Routes communales, caniveaux, éclairage public (signalement de lampadaires en panne).",
     titleLabel: "Signalement / intervention", partyLabel: "Signalé par", dateLabel: "Date du signalement", amountLabel: "Coût estimé (FCFA)", statuses: SIGNAL,

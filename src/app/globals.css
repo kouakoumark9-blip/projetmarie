@@ -26,6 +26,17 @@ body {
   font-family: var(--font-sans);
 }
 
+/* Armoiries de la République en filigrane, en arrière-plan de tout le logiciel. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: url(/armoiries.png) center / min(55vh, 55vw) no-repeat;
+  opacity: 0.1;
+  pointer-events: none;
+}
+
 @media print {
   .no-print { display: none !important; }
 }

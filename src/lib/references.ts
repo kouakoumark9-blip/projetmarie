@@ -10,7 +10,7 @@ export async function insertWithReference<T extends "requests" | "mails" | "reco
   code: string,
   extraEq: Record<string, unknown>,
   build: (ref: string, year: number, seq: number) => object,
-  createdBy: string,
+  createdBy: string | null,
 ) {
   const year = new Date().getUTCFullYear();
   const { ref_prefix } = await getSettings();

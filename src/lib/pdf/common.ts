@@ -1,11 +1,21 @@
 import "server-only";
 import { jsPDF } from "jspdf";
 import QRCode from "qrcode";
+import fs from "node:fs";
+import path from "node:path";
 import { db } from "../db";
 import { getSettings, type AppSettings } from "../settings";
 
 export interface Img { dataUrl: string; fmt: "PNG" | "JPEG" }
-export interface Branding { settings: AppSettings; logo?: Img; signature?: Img }
+export interface Branding { settings: AppSettings; logo?: Img; signature?: Img; arms?: Img }
+
+/** Armoiries de la République (public/armoiries.png) : logo par défaut et filigrane des documents. */
+function armoiries(): Img | undefined {
+  try {
+    const buf = fs.readFileSync(path.join(process.cwd(), "public", "armoiries.png"));
+    return { dataUrl: `data:image/png;base64,${buf.toString("base64")}`, fmt: "PNG" };
+  } catch { return undefined; }
+}
 
 async function loadImg(path: string): Promise<Img | undefined> {
   if (!path) return undefined;
@@ -19,7 +29,7 @@ async function loadImg(path: string): Promise<Img | undefined> {
 export async function loadBranding(): Promise<Branding> {
   const settings = await getSettings();
   const [logo, signature] = await Promise.all([loadImg(settings.logo_path), loadImg(settings.signature_path)]);
-  return { settings, logo, signature };
+  return { settings, logo: logo ?? armoiries(), signature, arms: armoiries() };
 }
 
 export const qrDataUrl = (text: string) => QRCode.toDataURL(text, { margin: 1, width: 240, errorCorrectionLevel: "M" });
@@ -35,6 +45,13 @@ export function newDoc(format: "a4" | "a5" = "a4") {
 /** En-tête officiel : logo + lignes de la commune. Retourne la position Y suivante. */
 export function drawHeader(doc: jsPDF, b: Branding, y = 12): number {
   const w = doc.internal.pageSize.getWidth();
+  if (b.arms && w > 100) {
+    const s = Math.min(w, doc.internal.pageSize.getHeight()) * 0.6, GS = (doc as unknown as { GState: new (o: object) => object }).GState;
+    doc.saveGraphicsState();
+    doc.setGState(new GS({ opacity: 0.08 }) as never);
+    doc.addImage(b.arms.dataUrl, "PNG", (w - s) / 2, (doc.internal.pageSize.getHeight() - s) / 2, s, s);
+    doc.restoreGraphicsState();
+  }
   if (b.logo) doc.addImage(b.logo.dataUrl, b.logo.fmt, 14, y, 22, 22);
   doc.setFont("helvetica", "bold").setFontSize(10).setTextColor(15, 31, 61);
   const lines = b.settings.commune_header.split("\n").filter(Boolean);

@@ -1,0 +1,23 @@
+import Link from "next/link";
+import { Landmark } from "lucide-react";
+import { getSettings } from "@/lib/settings";
+
+export const dynamic = "force-dynamic";
+
+export default async function CitoyenLayout({ children }: { children: React.ReactNode }) {
+  const s = await getSettings();
+  return (
+    <div className="min-h-screen bg-white">
+      <header className="bg-marine text-white">
+        <div className="mx-auto flex max-w-5xl items-center gap-3 px-4 py-3">
+          <Link href="/citoyen" className="flex items-center gap-2.5"><Landmark className="size-6" /><span className="text-lg font-bold">{s.app_name}</span></Link>
+          <span className="ml-auto hidden text-sm text-white/80 sm:block">Portail des citoyens</span>
+        </div>
+      </header>
+      <main className="mx-auto max-w-5xl px-4 py-6">{children}</main>
+      <footer className="mx-auto max-w-5xl border-t border-slate-200 px-4 py-4 text-xs text-slate-500">
+        {s.commune_name} — Vos données personnelles servent uniquement au traitement de votre demande.
+      </footer>
+    </div>
+  );
+}

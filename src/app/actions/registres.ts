@@ -51,10 +51,11 @@ export async function saveEntry(kind: string, id: string | null, raw: RegistreIn
     if (id) {
       const cur = await db().get("records", id);
       if (!cur || cur.kind !== kind) throw new Error("Entrée introuvable.");
+      if (cur.verif_code && s.agent.role !== "admin") throw new Error("Un document officiel a déjà été délivré pour cette entrée : seul l'administrateur peut la modifier.");
       await db().update("records", id, fields);
       await audit(s, "modification", def.kind, id, cur.reference);
     } else {
-      const row = await insertWithReference("records", def.code, { kind }, (reference, year, seq) => ({ kind, reference, year, seq, ...fields }), s.agent.id) as RecordRow;
+      const row = await insertWithReference("records", def.code, { kind }, (reference, year, seq) => ({ kind, reference, year, seq, ...fields, verif_code: null, issued_at: null }), s.agent.id) as RecordRow;
       await audit(s, "creation", def.kind, row.id, row.reference);
     }
     revalidatePath(`/registres/${kind}`);
