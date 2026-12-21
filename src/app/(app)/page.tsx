@@ -7,7 +7,9 @@ import { Button } from "@/components/ui/button";
 import { OverdueBadge, StatusBadge } from "@/components/ui/badge";
 import { EmptyState, PageHeader } from "@/components/ui/empty";
 import { RequestsChart, ServiceDonut } from "@/components/charts";
-import { can } from "@/lib/permissions";
+import { can, canSee } from "@/lib/permissions";
+import { db } from "@/lib/db";
+import { POLES, REGISTRES } from "@/lib/registres";
 import { fmtDate, fullName } from "@/lib/utils";
 
 const CARDS = [
@@ -21,6 +23,9 @@ const CARDS = [
 export default async function Dashboard() {
   const { agent } = await getSession();
   const d = await dashboardData(agent.role);
+  const recs = await db().select("records", {});
+  const countOf = (k: string) => recs.filter((r) => r.kind === k).length;
+  const poles = POLES.map((p) => ({ ...p, regs: REGISTRES.filter((r) => r.pole === p.n && canSee(agent.role, r.module)) })).filter((p) => p.regs.length);
   return (
     <>
       <PageHeader title="Tableau de bord" subtitle={`Bonjour ${agent.name} — ${agent.function_title}`}>
@@ -48,6 +53,24 @@ export default async function Dashboard() {
           <CardContent>{d.donut.length ? <ServiceDonut data={d.donut} /> : <p className="py-16 text-center text-sm text-slate-500">Aucune donnée.</p>}</CardContent>
         </Card>
       </div>
+
+      {poles.length > 0 && (
+        <Card className="mt-4">
+          <CardHeader><CardTitle>Activité des pôles de la mairie</CardTitle></CardHeader>
+          <CardContent className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+            {poles.map((p) => (
+              <div key={p.n}>
+                <h4 className="mb-2 text-sm font-semibold text-marine">{p.n}. {p.title}</h4>
+                <ul className="divide-y divide-slate-100 text-sm">
+                  {p.regs.map((r) => (
+                    <li key={r.kind}><Link href={`/registres/${r.kind}`} className="flex items-center justify-between py-1.5 hover:text-brand"><span>{r.menu}</span><span className="rounded bg-slate-100 px-2 text-xs font-semibold">{countOf(r.kind)}</span></Link></li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </CardContent>
+        </Card>
+      )}
 
       <Card className="mt-4">
         <CardHeader><CardTitle>Tâches du jour</CardTitle><Link href="/demandes" className="flex items-center gap-1 text-sm font-medium text-brand">Toutes les demandes <ArrowRight className="size-4" /></Link></CardHeader>

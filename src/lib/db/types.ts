@@ -165,7 +165,7 @@ export interface DocumentTemplate extends BaseRow {
   active: boolean;
 }
 
-/** Entrée de registre générique (état civil, recettes, domaine, conseil, personnel, technique, autorisations, archives). */
+/** Entrée de registre générique (les registres des 6 pôles du référentiel : voir src/lib/registres.ts). */
 export interface RecordRow extends BaseRow {
   kind: string;
   reference: string;

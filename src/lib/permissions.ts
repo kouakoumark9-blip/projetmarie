@@ -1,7 +1,7 @@
 import type { Role } from "./db/types";
 
 export type Module = "dashboard" | "demandes" | "courrier" | "dossiers" | "documents" | "rapports" | "agents" | "parametres"
-  | "etat_civil" | "recettes" | "domaine" | "conseil" | "personnel" | "technique" | "autorisations" | "archives";
+  | "etat_civil" | "recettes" | "domaine" | "conseil" | "personnel" | "technique" | "social" | "police" | "archives";
 
 const ALL: Role[] = ["accueil", "agent", "chef", "sg", "maire", "admin"];
 
@@ -21,7 +21,8 @@ export const MODULE_ACCESS: Record<Module, Role[]> = {
   conseil: ["chef", "sg", "maire", "admin"],
   personnel: ["sg", "maire", "admin"],
   technique: ["agent", "chef", "sg", "maire", "admin"],
-  autorisations: ["accueil", "agent", "chef", "sg", "maire", "admin"],
+  social: ["agent", "chef", "sg", "maire", "admin"],
+  police: ["agent", "chef", "sg", "maire", "admin"],
   archives: ["chef", "sg", "maire", "admin"],
 };
 

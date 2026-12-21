@@ -3,17 +3,26 @@ import * as React from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
-  BarChart3, BookOpen, Coins, Gavel, Users, FolderOpen, Landmark, LayoutDashboard, Lock, Mail, Menu, Search, Settings, X,
+  BarChart3, BookOpen, Building2, Coins, GraduationCap, Hammer, ShieldCheck, FolderOpen, Landmark, LayoutDashboard, Lock, Menu, Search, Settings, X,
   UserRound, ChevronDown,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { POLES, REGISTRES } from "@/lib/registres";
 import { ROLE_LABEL } from "@/lib/constants";
 import type { Role } from "@/lib/db/types";
 import type { Module } from "@/lib/permissions";
 import { setActiveAgent, lockApp } from "@/app/actions/session";
 import { useRun } from "@/components/ui/feedback";
 
-const NAV_GROUPS: { title: string; icon: React.ElementType; items: { href: string; label: string; module: Module }[] }[] = [
+type NavItem = { href: string; label: string; module: Module };
+const POLE_ICON: Record<number, React.ElementType> = { 1: BookOpen, 2: Coins, 3: Hammer, 4: GraduationCap, 5: ShieldCheck, 6: Building2 };
+const POLE_EXTRA: Record<number, NavItem[]> = {
+  6: [
+    { href: "/courrier", label: "Bureau d'ordre (courriers)", module: "courrier" },
+    { href: "/documents", label: "Documents / GED", module: "documents" },
+  ],
+};
+const NAV_GROUPS: { title: string; icon: React.ElementType; items: NavItem[] }[] = [
   { title: "Accueil", icon: LayoutDashboard, items: [{ href: "/", label: "Tableau de bord", module: "dashboard" }] },
   { title: "Mes dossiers", icon: FolderOpen, items: [
     { href: "/demandes?vue=affectes", label: "Mes dossiers affectés", module: "demandes" },
@@ -23,20 +32,10 @@ const NAV_GROUPS: { title: string; icon: React.ElementType; items: { href: strin
     { href: "/demandes", label: "Demandes citoyennes", module: "demandes" },
     { href: "/dossiers", label: "Dossiers", module: "dossiers" },
   ] },
-  { title: "État civil", icon: BookOpen, items: [{ href: "/registres/etat-civil", label: "Registre des actes", module: "etat_civil" }] },
-  { title: "Courrier", icon: Mail, items: [{ href: "/courrier", label: "Courrier entrant / sortant", module: "courrier" }] },
-  { title: "Domaine et technique", icon: Landmark, items: [
-    { href: "/registres/domaine", label: "Domaine et foncier", module: "domaine" },
-    { href: "/registres/autorisations", label: "Autorisations", module: "autorisations" },
-    { href: "/registres/technique", label: "Services techniques", module: "technique" },
-  ] },
-  { title: "Finances", icon: Coins, items: [{ href: "/registres/recettes", label: "Recettes", module: "recettes" }] },
-  { title: "Conseil municipal", icon: Gavel, items: [{ href: "/registres/conseil", label: "Délibérations et arrêtés", module: "conseil" }] },
-  { title: "Ressources", icon: Users, items: [
-    { href: "/registres/personnel", label: "Personnel", module: "personnel" },
-    { href: "/documents", label: "Documents / GED", module: "documents" },
-    { href: "/registres/archives", label: "Archives", module: "archives" },
-  ] },
+  ...POLES.map((p) => ({
+    title: `${p.n}. ${p.title}`, icon: POLE_ICON[p.n],
+    items: [...(POLE_EXTRA[p.n] ?? []), ...REGISTRES.filter((r) => r.pole === p.n).map((r) => ({ href: `/registres/${r.kind}`, label: r.menu, module: r.module }))],
+  })),
   { title: "Pilotage", icon: BarChart3, items: [{ href: "/rapports", label: "Rapports", module: "rapports" }] },
   { title: "Administration", icon: Settings, items: [
     { href: "/agents", label: "Agents & rôles", module: "agents" },

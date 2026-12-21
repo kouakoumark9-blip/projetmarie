@@ -219,7 +219,7 @@ create table public.records (
   updated_at  timestamptz not null default now(),
   created_by  uuid,
   deleted_at  timestamptz,
-  kind        text not null,                 -- etat-civil, recettes, domaine, conseil, personnel, technique, autorisations, archives
+  kind        text not null,                 -- clé du registre (naissances, marches, voirie, fourriere…) : voir src/lib/registres.ts
   reference   text not null,
   year        int  not null,
   seq         int  not null,
