@@ -3,11 +3,11 @@ import * as React from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
-  BarChart3, FolderOpen, Landmark, LayoutDashboard, Lock, Mail, Menu, Search, Settings, X, Clock,
+  BarChart3, BookOpen, Coins, Gavel, Users, FolderOpen, Landmark, LayoutDashboard, Lock, Mail, Menu, Search, Settings, X,
   UserRound, ChevronDown,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { ROLE_LABEL, FUTURE_MODULES } from "@/lib/constants";
+import { ROLE_LABEL } from "@/lib/constants";
 import type { Role } from "@/lib/db/types";
 import type { Module } from "@/lib/permissions";
 import { setActiveAgent, lockApp } from "@/app/actions/session";
@@ -20,11 +20,23 @@ const NAV_GROUPS: { title: string; icon: React.ElementType; items: { href: strin
     { href: "/demandes?vue=suivis", label: "Mes dossiers suivis", module: "demandes" },
     { href: "/demandes?vue=retard", label: "Dossiers en retard", module: "demandes" },
     { href: "/demandes?vue=clos", label: "Dossiers clos", module: "demandes" },
-    { href: "/demandes", label: "Toutes les demandes", module: "demandes" },
+    { href: "/demandes", label: "Demandes citoyennes", module: "demandes" },
     { href: "/dossiers", label: "Dossiers", module: "dossiers" },
-    { href: "/documents", label: "Documents / GED", module: "documents" },
   ] },
+  { title: "État civil", icon: BookOpen, items: [{ href: "/registres/etat-civil", label: "Registre des actes", module: "etat_civil" }] },
   { title: "Courrier", icon: Mail, items: [{ href: "/courrier", label: "Courrier entrant / sortant", module: "courrier" }] },
+  { title: "Domaine et technique", icon: Landmark, items: [
+    { href: "/registres/domaine", label: "Domaine et foncier", module: "domaine" },
+    { href: "/registres/autorisations", label: "Autorisations", module: "autorisations" },
+    { href: "/registres/technique", label: "Services techniques", module: "technique" },
+  ] },
+  { title: "Finances", icon: Coins, items: [{ href: "/registres/recettes", label: "Recettes", module: "recettes" }] },
+  { title: "Conseil municipal", icon: Gavel, items: [{ href: "/registres/conseil", label: "Délibérations et arrêtés", module: "conseil" }] },
+  { title: "Ressources", icon: Users, items: [
+    { href: "/registres/personnel", label: "Personnel", module: "personnel" },
+    { href: "/documents", label: "Documents / GED", module: "documents" },
+    { href: "/registres/archives", label: "Archives", module: "archives" },
+  ] },
   { title: "Pilotage", icon: BarChart3, items: [{ href: "/rapports", label: "Rapports", module: "rapports" }] },
   { title: "Administration", icon: Settings, items: [
     { href: "/agents", label: "Agents & rôles", module: "agents" },
@@ -84,12 +96,6 @@ export function Shell({ appName, logoUrl, agents, activeId, modules, pinEnabled,
                 </li>
               ))}
             </ul>
-          </li>
-        ))}
-        <li className="mt-2 border-t border-slate-200 px-4 pb-1 pt-3 text-xs font-semibold uppercase tracking-wider text-slate-500">Bientôt disponible</li>
-        {FUTURE_MODULES.map((m) => (
-          <li key={m} className="flex cursor-not-allowed items-center gap-2 py-1.5 pl-10 pr-3 text-sm text-slate-400">
-            <Clock className="size-3.5 shrink-0" /><span>{m}</span>
           </li>
         ))}
       </ul>

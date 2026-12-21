@@ -213,6 +213,28 @@ create table public.settings (
 );
 
 -- ---------- Index et contraintes d'unicité ----------
+create table public.records (
+  id          uuid primary key default gen_random_uuid(),
+  created_at  timestamptz not null default now(),
+  updated_at  timestamptz not null default now(),
+  created_by  uuid,
+  deleted_at  timestamptz,
+  kind        text not null,                 -- etat-civil, recettes, domaine, conseil, personnel, technique, autorisations, archives
+  reference   text not null,
+  year        int  not null,
+  seq         int  not null,
+  entry_date  date not null,
+  title       text not null,
+  party       text,
+  amount      numeric,
+  status      text not null,
+  notes       text,
+  data        jsonb not null default '{}'::jsonb
+);
+create unique index records_kind_year_seq_uq on public.records (kind, year, seq);
+create unique index records_reference_uq     on public.records (reference);
+create index records_kind_idx                on public.records (kind, entry_date desc);
+
 create unique index requests_year_seq_uq   on public.requests (year, seq);
 create unique index requests_reference_uq  on public.requests (reference);
 create unique index requests_tracking_uq   on public.requests (tracking_code);
@@ -235,7 +257,7 @@ do $$
 declare t text;
 begin
   foreach t in array array['services','agents','citizens','document_templates','request_types','requests',
-                           'request_steps','mails','documents','audit_logs','settings']
+                           'request_steps','mails','documents','audit_logs','settings','records']
   loop
     execute format('create trigger %I before update on public.%I for each row execute function public.nz_touch_updated_at()', t || '_touch', t);
     execute format('alter table public.%I enable row level security', t);

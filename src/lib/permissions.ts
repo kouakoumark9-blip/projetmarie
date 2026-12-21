@@ -1,6 +1,7 @@
 import type { Role } from "./db/types";
 
-export type Module = "dashboard" | "demandes" | "courrier" | "dossiers" | "documents" | "rapports" | "agents" | "parametres";
+export type Module = "dashboard" | "demandes" | "courrier" | "dossiers" | "documents" | "rapports" | "agents" | "parametres"
+  | "etat_civil" | "recettes" | "domaine" | "conseil" | "personnel" | "technique" | "autorisations" | "archives";
 
 const ALL: Role[] = ["accueil", "agent", "chef", "sg", "maire", "admin"];
 
@@ -14,6 +15,14 @@ export const MODULE_ACCESS: Record<Module, Role[]> = {
   rapports: ["chef", "sg", "maire", "admin"],
   agents: ["admin"],
   parametres: ["admin"],
+  etat_civil: ["accueil", "agent", "chef", "sg", "maire", "admin"],
+  recettes: ["chef", "sg", "maire", "admin"],
+  domaine: ["agent", "chef", "sg", "maire", "admin"],
+  conseil: ["chef", "sg", "maire", "admin"],
+  personnel: ["sg", "maire", "admin"],
+  technique: ["agent", "chef", "sg", "maire", "admin"],
+  autorisations: ["accueil", "agent", "chef", "sg", "maire", "admin"],
+  archives: ["chef", "sg", "maire", "admin"],
 };
 
 /** Actions autorisées par rôle (appliquées aussi côté serveur). */

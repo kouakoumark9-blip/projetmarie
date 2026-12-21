@@ -165,7 +165,23 @@ export interface DocumentTemplate extends BaseRow {
   active: boolean;
 }
 
+/** Entrée de registre générique (état civil, recettes, domaine, conseil, personnel, technique, autorisations, archives). */
+export interface RecordRow extends BaseRow {
+  kind: string;
+  reference: string;
+  year: number;
+  seq: number;
+  entry_date: string;
+  title: string;
+  party: string | null;
+  amount: number | null;
+  status: string;
+  notes: string | null;
+  data: Record<string, string>;
+}
+
 export interface Tables {
+  records: RecordRow;
   agents: Agent;
   services: Service;
   citizens: Citizen;
@@ -181,5 +197,5 @@ export interface Tables {
 export type TableName = keyof Tables;
 export const TABLE_NAMES: TableName[] = [
   "agents", "services", "citizens", "request_types", "requests", "request_steps",
-  "documents", "mails", "audit_logs", "settings", "document_templates",
+  "documents", "mails", "audit_logs", "settings", "document_templates", "records",
 ];

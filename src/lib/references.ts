@@ -5,7 +5,7 @@ import { getSettings } from "./settings";
 const pad = (n: number) => String(n).padStart(3, "0");
 
 /** Numérotation annuelle : cherche le plus grand n° de l'année puis tente l'insertion (retry si doublon). */
-export async function insertWithReference<T extends "requests" | "mails">(
+export async function insertWithReference<T extends "requests" | "mails" | "records">(
   table: T,
   code: string,
   extraEq: Record<string, unknown>,

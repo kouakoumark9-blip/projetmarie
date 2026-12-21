@@ -46,5 +46,3 @@ export const ID_TYPES = ["CNI", "Passeport", "Attestation d'identité", "Permis 
 
 export const DOC_KIND_LABEL = { piece: "Pièce jointe", officiel: "Document officiel", courrier: "Courrier", autre: "Autre" } as const;
 
-/** Modules prévus pour les phases 2 et 3 (affichés, désactivés). */
-export const FUTURE_MODULES = ["État civil", "Recettes", "Services techniques", "Autorisations", "Personnel", "Réunions"];
