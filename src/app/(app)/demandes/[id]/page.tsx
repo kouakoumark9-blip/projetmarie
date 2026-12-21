@@ -79,7 +79,7 @@ export default async function RequestPage({ params, searchParams }: { params: Pr
             const done = row?.state === "done";
             const isCur = i === r.current_step && inCircuit;
             return (
-              <li key={i} className={cn("min-w-44 flex-1 rounded-md border p-3 text-xs", done ? "border-green-200 bg-green-50" : isCur ? "border-brand bg-blue-50" : "border-slate-200")}>
+              <li key={i} className={cn("min-w-44 flex-1 rounded-md border p-3 text-xs", done ? "border-green-200 bg-green-50" : isCur ? "border-brand bg-emerald-50" : "border-slate-200")}>
                 <div className="flex items-center gap-1.5 font-semibold">
                   {done ? <Check className="size-4 text-ok" /> : <Circle className={cn("size-4", isCur ? "text-brand" : "text-slate-300")} />}
                   <span>{i + 1}. {s.label}</span>

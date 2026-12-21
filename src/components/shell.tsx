@@ -104,7 +104,7 @@ export function Shell({ appName, logoUrl, agents, activeId, modules, pinEnabled,
                       {g.items.map((n) => (
                         <li key={n.href}>
                           <Link href={n.href} onClick={() => setOpen(false)}
-                            className={cn("block border-l-4 py-1.5 pl-10 pr-3 text-[0.44rem]", isActive(n.href) ? "border-marine bg-slate-100 font-semibold text-marine" : "border-transparent text-brand hover:bg-slate-50")}>
+                            className={cn("block border-l-4 py-1.5 pl-10 pr-3 text-sm", isActive(n.href) ? "border-marine bg-slate-100 font-semibold text-marine" : "border-transparent text-brand hover:bg-slate-50")}>
                             {n.label}
                           </Link>
                         </li>
@@ -122,7 +122,7 @@ export function Shell({ appName, logoUrl, agents, activeId, modules, pinEnabled,
 
   return (
     <div className="min-h-screen">
-      <header className="no-print fixed inset-x-0 top-0 z-30 flex h-14 items-center gap-3 bg-marine px-3 text-white sm:px-4">
+      <header className="no-print fixed inset-x-0 top-0 z-30 flex h-14 items-center gap-3 border-b-4 border-emblem-orange bg-marine px-3 text-white sm:px-4">
         <button className="grid size-10 place-items-center rounded hover:bg-white/10 lg:hidden" onClick={() => setOpen(!open)} aria-label="Menu">
           {open ? <X className="size-5" /> : <Menu className="size-5" />}
         </button>
@@ -193,7 +193,7 @@ function ProfileSwitcher({ agents, active }: { agents: ShellProps["agents"]; act
           {agents.map((a) => (
             <li key={a.id}>
               <button disabled={pending} onClick={() => { setOpen(false); run(() => setActiveAgent(a.id), `Profil actif : ${a.name}`); }}
-                className={cn("flex w-full flex-col rounded-md px-3 py-2.5 text-left hover:bg-slate-50", a.id === active.id && "bg-blue-50")}>
+                className={cn("flex w-full flex-col rounded-md px-3 py-2.5 text-left hover:bg-slate-50", a.id === active.id && "bg-emerald-50")}>
                 <span className="text-sm font-semibold">{a.name}</span>
                 <span className="text-xs text-slate-500">{a.function_title} · {ROLE_LABEL[a.role]}</span>
               </button>
