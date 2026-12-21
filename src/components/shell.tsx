@@ -60,6 +60,7 @@ export function Shell({ appName, logoUrl, agents, activeId, modules, pinEnabled,
   const router = useRouter();
   const [open, setOpen] = React.useState(false);
   const [q, setQ] = React.useState("");
+  const [openG, setOpenG] = React.useState<Record<string, boolean>>({});
   const { run } = useRun();
   const active = agents.find((a) => a.id === activeId) ?? agents[0];
 
@@ -81,23 +82,40 @@ export function Shell({ appName, logoUrl, agents, activeId, modules, pinEnabled,
   const sidebar = (
     <nav className="flex h-full flex-col border-r border-slate-300 bg-white text-slate-800">
       <ul className="flex-1 overflow-y-auto py-3">
-        {groups.map((g) => (
-          <li key={g.title} className="mb-1">
-            <div className="flex items-center gap-2 px-4 py-2 text-sm font-semibold text-marine">
-              <g.icon className="size-4 shrink-0" /><span>{g.title}</span>
-            </div>
-            <ul>
-              {g.items.map((n) => (
-                <li key={n.href}>
-                  <Link href={n.href} onClick={() => setOpen(false)}
-                    className={cn("block border-l-4 py-1.5 pl-10 pr-3 text-sm", isActive(n.href) ? "border-marine bg-slate-100 font-semibold text-marine" : "border-transparent text-brand hover:bg-slate-50")}>
-                    {n.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </li>
-        ))}
+        {groups.map((g) => {
+          const single = g.items.length === 1;
+          const hasActive = g.items.some((n) => isActive(n.href.split("?")[0]));
+          const isOpen = openG[g.title] ?? hasActive;
+          const head = "flex w-full items-center gap-2 px-4 py-2.5 text-left text-sm font-semibold text-marine hover:bg-slate-50";
+          return (
+            <li key={g.title}>
+              {single ? (
+                <Link href={g.items[0].href} onClick={() => setOpen(false)} className={cn(head, hasActive && "bg-slate-100")}>
+                  <g.icon className="size-4 shrink-0" /><span className="flex-1">{g.title}</span>
+                </Link>
+              ) : (
+                <>
+                  <button type="button" aria-expanded={isOpen} onClick={() => setOpenG((p) => ({ ...p, [g.title]: !isOpen }))} className={cn(head, hasActive && "bg-slate-100")}>
+                    <g.icon className="size-4 shrink-0" /><span className="flex-1">{g.title}</span>
+                    <ChevronDown className={cn("size-4 shrink-0", isOpen && "rotate-180")} />
+                  </button>
+                  {isOpen && (
+                    <ul>
+                      {g.items.map((n) => (
+                        <li key={n.href}>
+                          <Link href={n.href} onClick={() => setOpen(false)}
+                            className={cn("block border-l-4 py-1.5 pl-10 pr-3 text-sm", isActive(n.href) ? "border-marine bg-slate-100 font-semibold text-marine" : "border-transparent text-brand hover:bg-slate-50")}>
+                            {n.label}
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </>
+              )}
+            </li>
+          );
+        })}
       </ul>
     </nav>
   );
