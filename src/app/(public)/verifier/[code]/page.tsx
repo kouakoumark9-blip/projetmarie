@@ -20,7 +20,7 @@ export default async function VerifyPage({ params }: { params: Promise<{ code: s
   return (
     <main className="mx-auto grid min-h-screen max-w-md place-items-center p-4">
       <div className="w-full rounded-lg bg-white p-6 text-center">
-        <p className="text-xs font-semibold uppercase tracking-wider text-brand">{settings.commune_name}</p>
+        <p className="text-xs font-semibold uppercase tracking-wider text-orange-text">{settings.commune_name}</p>
         {rec ? (<>
           <BadgeCheck className="mx-auto mt-4 size-14 text-ok" />
           <h1 className="mt-2 text-lg font-bold text-ok">Document authentique</h1>

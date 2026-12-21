@@ -36,7 +36,7 @@ export function AgentsManager({ agents, services }: { agents: A[]; services: { i
       <div className="grid gap-3 md:grid-cols-2">
         {agents.map((a) => (
           <Card key={a.id} className={`flex items-center gap-3 p-4 ${a.active ? "" : "opacity-60"}`}>
-            <span className="grid size-11 place-items-center rounded-full bg-emerald-50 text-brand"><UserRound /></span>
+            <span className="grid size-11 place-items-center rounded-full bg-orange-50 text-orange-text"><UserRound /></span>
             <div className="min-w-0 flex-1"><p className="truncate font-semibold">{a.name}</p><p className="truncate text-sm text-slate-500">{a.function_title} · {svcName(a.service_id)}</p></div>
             <Badge className="bg-violet-100 text-violet-800">{ROLE_LABEL[a.role]}</Badge>
             {!a.active && <Badge className="bg-slate-200 text-slate-600">Désactivé</Badge>}

@@ -20,11 +20,11 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
       {!q || rs.length + ms.length + ds.length === 0 ? <EmptyState icon={SearchX} title="Aucun résultat" text="Essayez une référence (TEH-DC-…), un nom, un type de démarche ou un statut." /> : (
         <div className="space-y-4">
           {rs.length > 0 && <Card><CardHeader><CardTitle>Demandes ({rs.length})</CardTitle></CardHeader><CardContent><ul className="divide-y divide-slate-100">{rs.slice(0, 30).map((r) => (
-            <li key={r.id}><Link href={`/demandes/${r.id}`} className="flex flex-wrap items-center gap-3 py-2.5 hover:bg-slate-50"><span className="font-mono text-sm font-semibold text-brand">{r.reference}</span><span className="flex-1 text-sm">{r.type?.label} — {fullName(r.citizen)}</span><StatusBadge status={r.status} /></Link></li>))}</ul></CardContent></Card>}
+            <li key={r.id}><Link href={`/demandes/${r.id}`} className="flex flex-wrap items-center gap-3 py-2.5 hover:bg-slate-50"><span className="font-mono text-sm font-semibold text-orange-text">{r.reference}</span><span className="flex-1 text-sm">{r.type?.label} — {fullName(r.citizen)}</span><StatusBadge status={r.status} /></Link></li>))}</ul></CardContent></Card>}
           {ms.length > 0 && <Card><CardHeader><CardTitle>Courriers ({ms.length})</CardTitle></CardHeader><CardContent><ul className="divide-y divide-slate-100">{ms.slice(0, 30).map((m) => (
             <li key={m.id}><Link href={`/courrier?sens=${m.direction}`} className="flex flex-wrap items-center gap-3 py-2.5 hover:bg-slate-50"><span className="font-mono text-sm font-semibold text-warn">{m.reference}</span><span className="flex-1 text-sm">{m.subject} — {m.correspondent}</span><MailStatusBadge status={m.status} /></Link></li>))}</ul></CardContent></Card>}
           {ds.length > 0 && <Card><CardHeader><CardTitle>Documents ({ds.length})</CardTitle></CardHeader><CardContent><ul className="divide-y divide-slate-100">{ds.slice(0, 30).map((d) => (
-            <li key={d.id} className="py-2.5 text-sm"><a className="text-brand hover:underline" href={`/api/files/${d.id}`} target="_blank">{d.name}</a> <span className="text-slate-500">{d.reference}</span></li>))}</ul></CardContent></Card>}
+            <li key={d.id} className="py-2.5 text-sm"><a className="text-orange-text hover:underline" href={`/api/files/${d.id}`} target="_blank">{d.name}</a> <span className="text-slate-500">{d.reference}</span></li>))}</ul></CardContent></Card>}
         </div>
       )}
     </>

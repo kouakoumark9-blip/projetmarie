@@ -61,7 +61,7 @@ export async function buildRecordPdf(r: RecordRow, def: DocDef, ctx: Ctx) {
   doc.setFont("helvetica", "normal").setFontSize(9).text(latin(`N° ${r.reference}`), 14, y);
   doc.text(latin(`Registre : ${reg.menu}`), w - 14, y, { align: "right" });
   y += def.format === "quittance" ? 10 : 15;
-  doc.setFont("helvetica", "bold").setFontSize(def.format === "quittance" ? 14 : 16).setTextColor(7, 92, 46);
+  doc.setFont("helvetica", "bold").setFontSize(def.format === "quittance" ? 14 : 16).setTextColor(194, 94, 0);
   const title = doc.splitTextToSize(latin(def.title(r)), w - 36) as string[];
   doc.text(title, w / 2, y, { align: "center" });
   y += title.length * 7 + 3;

@@ -78,7 +78,7 @@ export default async function RegistrePage({ params, searchParams }: { params: P
             <tbody className="divide-y divide-slate-100">
               {rows.map((r) => (
                 <tr key={r.id} className="hover:bg-slate-50">
-                  <td className="px-4 py-3 font-mono font-semibold text-brand">{r.reference}</td>
+                  <td className="px-4 py-3 font-mono font-semibold text-orange-text">{r.reference}</td>
                   <td className="px-4 py-3 whitespace-nowrap">{fmtDate(r.entry_date)}</td>
                   <td className="px-4 py-3 font-medium">{r.title}</td>
                   <td className="px-4 py-3 text-slate-600">{r.party ?? "—"}</td>
@@ -87,7 +87,7 @@ export default async function RegistrePage({ params, searchParams }: { params: P
                   <td className="px-4 py-3"><span className="rounded bg-slate-100 px-2 py-0.5 text-xs font-medium">{r.status}</span></td>
                   <td className="px-4 py-3 whitespace-nowrap text-right">
                     {docs.map((d) => (
-                      <a key={d.key} href={`/api/pdf/record/${r.id}?doc=${encodeURIComponent(d.key)}`} target="_blank" title={d.label} className="inline-grid size-9 place-items-center rounded text-brand hover:bg-slate-100"><FileText className="size-4" /></a>
+                      <a key={d.key} href={`/api/pdf/record/${r.id}?doc=${encodeURIComponent(d.key)}`} target="_blank" title={d.label} className="inline-grid size-9 place-items-center rounded text-orange-text hover:bg-slate-100"><FileText className="size-4" /></a>
                     ))}
                     {wa(r) && <a href={wa(r)!} target="_blank" rel="noreferrer" title="Prévenir par WhatsApp" className="inline-grid size-9 place-items-center rounded text-ok hover:bg-slate-100"><MessageCircle className="size-4" /></a>}
                     <Link href={`/registres/${kind}?edit=${r.id}`} title="Modifier" className="inline-grid size-9 place-items-center rounded hover:bg-slate-100"><Pencil className="size-4" /></Link>

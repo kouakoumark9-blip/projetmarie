@@ -28,7 +28,7 @@ export default async function CourrierPage({ searchParams }: { searchParams: Pro
       </PageHeader>
       <div className="mb-4 flex w-fit gap-1 rounded-md bg-white p-1">
         {(["entrant", "sortant"] as const).map((s) => (
-          <Link key={s} href={`/courrier?sens=${s}`} className={cn("flex h-10 items-center gap-2 rounded-lg px-5 text-sm font-medium", sens === s ? "bg-brand text-white" : "text-slate-600 hover:bg-slate-100")}>
+          <Link key={s} href={`/courrier?sens=${s}`} className={cn("flex h-10 items-center gap-2 rounded-lg px-5 text-sm font-medium", sens === s ? "bg-brand text-slate-950" : "text-slate-600 hover:bg-slate-100")}>
             {s === "entrant" ? "Entrants" : "Sortants"}<span className={cn("rounded-full px-2 text-xs", sens === s ? "bg-white/20" : "bg-slate-100")}>{counts[s]}</span>
           </Link>
         ))}
@@ -39,7 +39,7 @@ export default async function CourrierPage({ searchParams }: { searchParams: Pro
             <Card key={m.id} className="p-4">
               <div className="flex flex-wrap items-start justify-between gap-2">
                 <div className="min-w-0">
-                  <p className="flex flex-wrap items-center gap-2"><span className="font-mono text-sm font-bold text-brand">{m.reference}</span><MailStatusBadge status={m.status} /><PriorityBadge priority={m.priority} /></p>
+                  <p className="flex flex-wrap items-center gap-2"><span className="font-mono text-sm font-bold text-orange-text">{m.reference}</span><MailStatusBadge status={m.status} /><PriorityBadge priority={m.priority} /></p>
                   <p className="mt-1 font-semibold">{m.subject}</p>
                   <p className="text-sm text-slate-600">{sens === "entrant" ? "De" : "À"} : {m.correspondent} · {sens === "entrant" ? "reçu" : "daté"} le {fmtDate(m.mail_date)}{m.sent_date ? ` · envoyé le ${fmtDate(m.sent_date)}` : ""}</p>
                   <p className="text-xs text-slate-500">Service : {m.service?.name ?? "non affecté"} · Agent : {m.assignee?.name ?? "—"} · {nDocs(m.id)} pièce(s) jointe(s)

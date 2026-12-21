@@ -1,7 +1,7 @@
 "use client";
 import { Area, AreaChart, CartesianGrid, Cell, Legend, Pie, PieChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 
-const COLORS = ["#1E40AF", "#15803D", "#F97316", "#7C3AED", "#DC2626", "#0F1F3D", "#0891B2"];
+const COLORS = ["#F77F00", "#15803D", "#F97316", "#7C3AED", "#DC2626", "#111827", "#0891B2"];
 
 export function RequestsChart({ data }: { data: { label: string; demandes: number; traitees: number }[] }) {
   return (
@@ -13,7 +13,7 @@ export function RequestsChart({ data }: { data: { label: string; demandes: numbe
           <YAxis allowDecimals={false} tickLine={false} axisLine={false} fontSize={12} />
           <Tooltip />
           <Legend />
-          <Area type="linear" dataKey="demandes" name="Demandes reçues" stroke="#1E40AF" strokeWidth={2} fill="none" />
+          <Area type="linear" dataKey="demandes" name="Demandes reçues" stroke="#F77F00" strokeWidth={2} fill="none" />
           <Area type="linear" dataKey="traitees" name="Traitées" stroke="#15803D" strokeWidth={2} fill="none" />
         </AreaChart>
       </ResponsiveContainer>

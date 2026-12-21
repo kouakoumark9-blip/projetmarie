@@ -8,10 +8,10 @@ export default async function CitoyenLayout({ children }: { children: React.Reac
   const s = await getSettings();
   return (
     <div className="min-h-screen bg-white">
-      <header className="bg-marine text-white">
+      <header className="bg-marine text-slate-950">
         <div className="mx-auto flex max-w-5xl items-center gap-3 px-4 py-3">
           <Link href="/citoyen" className="flex items-center gap-2.5"><Landmark className="size-6" /><span className="text-lg font-bold">{s.app_name}</span></Link>
-          <span className="ml-auto hidden text-sm text-white/80 sm:block">Portail des citoyens</span>
+          <span className="ml-auto hidden text-sm text-slate-900 sm:block">Portail des citoyens</span>
         </div>
       </header>
       <main className="mx-auto max-w-5xl px-4 py-6">{children}</main>

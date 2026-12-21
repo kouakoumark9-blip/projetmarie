@@ -60,7 +60,7 @@ export default async function DemandesPage({ searchParams }: { searchParams: Pro
       <div className="mb-4 flex gap-1 overflow-x-auto border-b border-slate-300">
         {TABS.map((t) => (
           <Link key={t.key} href={`/demandes?${keep({ tab: t.key })}`}
-            className={cn("flex h-10 items-center gap-2 whitespace-nowrap rounded-t-md px-4 text-sm font-semibold", tab === t.key ? "bg-marine text-white" : "bg-slate-200 text-marine hover:bg-slate-300")}>
+            className={cn("flex h-10 items-center gap-2 whitespace-nowrap rounded-t-md px-4 text-sm font-semibold", tab === t.key ? "bg-marine text-slate-950" : "bg-slate-200 text-slate-950 hover:bg-slate-300")}>
             {t.label}<span className={cn("rounded-full px-2 text-xs", tab === t.key ? "bg-white/20" : "bg-slate-100")}>{count(t)}</span>
           </Link>
         ))}
@@ -92,7 +92,7 @@ export default async function DemandesPage({ searchParams }: { searchParams: Pro
               <tbody className="divide-y divide-slate-100">
                 {filtered.map((r) => (
                   <tr key={r.id} className={cn("hover:bg-slate-50", r.overdue && "bg-red-50/60")}>
-                    <td className="px-4 py-3"><Link href={`/demandes/${r.id}`} className="font-mono font-semibold text-brand hover:underline">{r.reference}</Link></td>
+                    <td className="px-4 py-3"><Link href={`/demandes/${r.id}`} className="font-mono font-semibold text-orange-text hover:underline">{r.reference}</Link></td>
                     <td className="px-4 py-3 font-medium">{fullName(r.citizen)}</td>
                     <td className="px-4 py-3">{r.type?.label}</td>
                     <td className="px-4 py-3 text-slate-600">{r.service?.name ?? "—"}</td>

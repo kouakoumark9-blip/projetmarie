@@ -38,7 +38,7 @@ export default async function DossiersPage({ searchParams }: { searchParams: Pro
                   const pct = Math.min(100, Math.round((r.current_step / total) * 100));
                   return (
                     <Link key={r.id} href={`/demandes/${r.id}`} className={`block rounded-md border p-3 transition-colors hover:border-brand ${r.overdue ? "border-red-300 bg-red-50/50" : "border-slate-200"}`}>
-                      <div className="flex items-center justify-between gap-2"><span className="font-mono text-sm font-bold text-brand">{r.reference}</span><span className="flex gap-1">{r.overdue && <OverdueBadge />}<StatusBadge status={r.status} /></span></div>
+                      <div className="flex items-center justify-between gap-2"><span className="font-mono text-sm font-bold text-orange-text">{r.reference}</span><span className="flex gap-1">{r.overdue && <OverdueBadge />}<StatusBadge status={r.status} /></span></div>
                       <p className="mt-1 text-sm font-medium">{r.type?.label} — {fullName(r.citizen)}</p>
                       <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-slate-100"><div className="h-full rounded-full bg-brand" style={{ width: `${pct}%` }} /></div>
                       <p className="mt-1.5 text-xs text-slate-500">Étape {Math.min(r.current_step + 1, total)}/{total} · Échéance {fmtDate(r.due_date)} · {docs.filter((d) => d.request_id === r.id).length} document(s)</p>

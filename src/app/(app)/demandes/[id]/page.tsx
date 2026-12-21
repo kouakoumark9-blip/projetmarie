@@ -61,7 +61,7 @@ export default async function RequestPage({ params, searchParams }: { params: Pr
     <>
       <div className="mb-5 flex flex-wrap items-start justify-between gap-3">
         <div>
-          <Link href="/demandes" className="text-sm text-slate-500 hover:text-brand">← Demandes citoyennes</Link>
+          <Link href="/demandes" className="text-sm text-slate-500 hover:text-orange-text">← Demandes citoyennes</Link>
           <h1 className="mt-1 flex flex-wrap items-center gap-3 text-2xl font-bold"><span className="font-mono">{r.reference}</span><StatusBadge status={r.status} />{overdue && <OverdueBadge />}</h1>
           <p className="mt-1 text-slate-600">{type?.label} — {fullName(citizen)}</p>
         </div>
@@ -81,7 +81,7 @@ export default async function RequestPage({ params, searchParams }: { params: Pr
             return (
               <li key={i} className={cn("min-w-44 flex-1 rounded-md border p-3 text-xs", done ? "border-green-200 bg-green-50" : isCur ? "border-brand bg-emerald-50" : "border-slate-200")}>
                 <div className="flex items-center gap-1.5 font-semibold">
-                  {done ? <Check className="size-4 text-ok" /> : <Circle className={cn("size-4", isCur ? "text-brand" : "text-slate-300")} />}
+                  {done ? <Check className="size-4 text-ok" /> : <Circle className={cn("size-4", isCur ? "text-orange-text" : "text-slate-300")} />}
                   <span>{i + 1}. {s.label}</span>
                 </div>
                 <p className="mt-1 text-slate-500">{ROLE_LABEL[s.role]}</p>
@@ -104,7 +104,7 @@ export default async function RequestPage({ params, searchParams }: { params: Pr
       <div className="min-w-0">
       <div className="flex gap-1 overflow-x-auto border-b border-slate-300">
         {TABS.map(([k, l]) => (
-          <Link key={k} href={`/demandes/${r.id}?tab=${k}`} className={cn("flex h-10 items-center whitespace-nowrap rounded-t-md px-4 text-sm font-semibold", tab === k ? "bg-marine text-white" : "bg-slate-200 text-marine hover:bg-slate-300")}>
+          <Link key={k} href={`/demandes/${r.id}?tab=${k}`} className={cn("flex h-10 items-center whitespace-nowrap rounded-t-md px-4 text-sm font-semibold", tab === k ? "bg-marine text-slate-950" : "bg-slate-200 text-slate-950 hover:bg-slate-300")}>
             {l}{k === "documents" && ` (${docs.length})`}{k === "commentaires" && ` (${comments.length})`}
           </Link>
         ))}
@@ -123,7 +123,7 @@ export default async function RequestPage({ params, searchParams }: { params: Pr
             ["Priorité", <PriorityBadge key="p" priority={r.priority} />], ["Déposée le", fmtDateTime(r.created_at)],
             ["Échéance", fmtDate(r.due_date)], ["Objet", r.subject || "—"], ["Description", r.description || "—"],
             ["Affecté à", assignee?.name ?? "—"], ["Remise le", r.delivered_at ? fmtDateTime(r.delivered_at) : "—"],
-            ["Suivi public", <a key="t" className="inline-flex items-center gap-1 text-brand hover:underline" href={`/suivi/${r.tracking_code}`} target="_blank"><QrCode className="size-4" />Page de suivi</a>]]} /></CardContent></Card>
+            ["Suivi public", <a key="t" className="inline-flex items-center gap-1 text-orange-text hover:underline" href={`/suivi/${r.tracking_code}`} target="_blank"><QrCode className="size-4" />Page de suivi</a>]]} /></CardContent></Card>
         </div>
       )}
 

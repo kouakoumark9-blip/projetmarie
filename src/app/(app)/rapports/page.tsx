@@ -45,7 +45,7 @@ export default async function RapportsPage({ searchParams }: { searchParams: Pro
         <Button>Appliquer</Button>
       </form>
       <div className="mb-4 grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7">
-        {kpis.map(([l, v]) => <Card key={l} className="p-4"><p className="text-2xl font-bold text-brand-dark">{v}</p><p className="text-xs text-slate-500">{l}</p></Card>)}
+        {kpis.map(([l, v]) => <Card key={l} className="p-4"><p className="text-2xl font-bold text-slate-950">{v}</p><p className="text-xs text-slate-500">{l}</p></Card>)}
       </div>
       <div className="space-y-4"><Table title="Par service" rows={rep.byService} /><Table title="Par type de démarche" rows={rep.byType} /></div>
     </>

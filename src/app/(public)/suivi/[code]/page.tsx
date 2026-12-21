@@ -17,11 +17,11 @@ export default async function TrackPage({ params }: { params: Promise<{ code: st
   return (
     <main className="mx-auto grid min-h-screen max-w-md place-items-center p-4">
       <div className="w-full rounded-lg bg-white p-6 text-center">
-        <p className="text-xs font-semibold uppercase tracking-wider text-brand">{settings.app_name}</p>
+        <p className="text-xs font-semibold uppercase tracking-wider text-orange-text">{settings.app_name}</p>
         {r ? (<>
           <CheckCircle2 className="mx-auto mt-4 size-12 text-ok" />
           <h1 className="mt-2 text-lg font-bold">Suivi de votre demande</h1>
-          <p className="mt-3 font-mono text-xl font-bold text-brand">{r.reference}</p>
+          <p className="mt-3 font-mono text-xl font-bold text-orange-text">{r.reference}</p>
           <p className="text-slate-600">{type?.label}</p>
           <span className={`mt-4 inline-block rounded-full px-4 py-1.5 text-sm font-semibold ${STATUS[r.status].cls}`}>{STATUS[r.status].label}</span>
           <p className="mt-4 text-sm text-slate-500">Déposée le {fmtDate(r.created_at)} · Échéance prévue le {fmtDate(r.due_date)}</p>

@@ -86,7 +86,7 @@ export function Shell({ appName, logoUrl, agents, activeId, modules, pinEnabled,
           const single = g.items.length === 1;
           const hasActive = g.items.some((n) => isActive(n.href.split("?")[0]));
           const isOpen = openG[g.title] ?? hasActive;
-          const head = "flex w-full items-center gap-2 px-4 py-2.5 text-left text-sm font-semibold text-marine hover:bg-slate-50";
+          const head = "flex w-full items-center gap-2 px-4 py-2.5 text-left text-sm font-semibold text-slate-950 hover:bg-slate-50";
           return (
             <li key={g.title}>
               {single ? (
@@ -104,7 +104,7 @@ export function Shell({ appName, logoUrl, agents, activeId, modules, pinEnabled,
                       {g.items.map((n) => (
                         <li key={n.href}>
                           <Link href={n.href} onClick={() => setOpen(false)}
-                            className={cn("block border-l-4 py-1.5 pl-10 pr-3 text-sm", isActive(n.href) ? "border-marine bg-slate-100 font-semibold text-marine" : "border-transparent text-brand hover:bg-slate-50")}>
+                            className={cn("block border-l-4 py-1.5 pl-10 pr-3 text-sm", isActive(n.href) ? "border-emblem-orange bg-orange-50 font-semibold text-orange-text" : "border-transparent text-orange-text hover:bg-orange-50")}>
                             {n.label}
                           </Link>
                         </li>
@@ -122,8 +122,8 @@ export function Shell({ appName, logoUrl, agents, activeId, modules, pinEnabled,
 
   return (
     <div className="min-h-screen">
-      <header className="no-print fixed inset-x-0 top-0 z-30 flex h-14 items-center gap-3 border-b-4 border-emblem-orange bg-marine px-3 text-white sm:px-4">
-        <button className="grid size-10 place-items-center rounded hover:bg-white/10 lg:hidden" onClick={() => setOpen(!open)} aria-label="Menu">
+      <header className="no-print fixed inset-x-0 top-0 z-30 flex h-14 items-center gap-3 border-b-4 border-green-700 bg-marine px-3 text-slate-950 sm:px-4">
+        <button className="grid size-10 place-items-center rounded hover:bg-black/10 lg:hidden" onClick={() => setOpen(!open)} aria-label="Menu">
           {open ? <X className="size-5" /> : <Menu className="size-5" />}
         </button>
         <Link href="/" className="flex shrink-0 items-center gap-2.5">
@@ -137,7 +137,7 @@ export function Shell({ appName, logoUrl, agents, activeId, modules, pinEnabled,
         </form>
         <div className="ml-auto flex items-center gap-2">
           {pinEnabled && (
-            <button onClick={() => run(() => lockApp())} title="Verrouiller" className="grid size-10 place-items-center rounded hover:bg-white/10"><Lock className="size-5" /></button>
+            <button onClick={() => run(() => lockApp())} title="Verrouiller" className="grid size-10 place-items-center rounded hover:bg-black/10"><Lock className="size-5" /></button>
           )}
           <ProfileSwitcher agents={agents} active={active} />
         </div>
@@ -163,7 +163,7 @@ export function Brand({ logoUrl, size = 40 }: { logoUrl: string | null; size?: n
     // eslint-disable-next-line @next/next/no-img-element
     <img src={logoUrl} alt="Logo" width={size} height={size} className="shrink-0 rounded bg-white object-contain p-0.5" style={{ width: size, height: size }} />
   ) : (
-    <div className="grid shrink-0 place-items-center rounded-md bg-white/10 text-white" style={{ width: size, height: size }}><Landmark className="size-5" /></div>
+    <div className="grid shrink-0 place-items-center rounded-md bg-black/10 text-slate-950" style={{ width: size, height: size }}><Landmark className="size-5" /></div>
   );
 }
 
@@ -179,13 +179,13 @@ function ProfileSwitcher({ agents, active }: { agents: ShellProps["agents"]; act
   }, []);
   return (
     <div className="relative" ref={ref}>
-      <button onClick={() => setOpen(!open)} className="flex h-10 items-center gap-2 rounded border border-white/30 px-2 text-left text-white hover:bg-white/10" aria-haspopup="listbox" aria-expanded={open}>
-        <span className="grid size-7 place-items-center rounded-full bg-white text-marine"><UserRound className="size-4" /></span>
+      <button onClick={() => setOpen(!open)} className="flex h-10 items-center gap-2 rounded border border-black/40 px-2 text-left text-slate-950 hover:bg-black/10" aria-haspopup="listbox" aria-expanded={open}>
+        <span className="grid size-7 place-items-center rounded-full bg-slate-950 text-white"><UserRound className="size-4" /></span>
         <span className="hidden max-w-40 sm:block">
-          <span className="block truncate text-[10px] font-medium uppercase tracking-wide text-white/70">Profil actif</span>
+          <span className="block truncate text-[10px] font-medium uppercase tracking-wide text-slate-800">Profil actif</span>
           <span className="block truncate text-sm font-semibold leading-tight">{active.name}</span>
         </span>
-        <ChevronDown className="size-4 text-white/70" />
+        <ChevronDown className="size-4 text-slate-800" />
       </button>
       {open && (
         <ul role="listbox" className="absolute right-0 mt-2 text-slate-900 max-h-[70vh] w-72 max-w-[90vw] overflow-y-auto rounded-lg border border-slate-200 bg-white p-1.5">

@@ -3,14 +3,15 @@
 /* Palette institutionnelle */
 @theme inline {
   --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
-  --color-brand: #0b7a3e;
-  --color-brand-dark: #075c2e;
+  --color-brand: #f77f00;
+  --color-brand-dark: #d96a00;
   --color-ok: #15803d;
   --color-warn: #f77f00;
   --color-violet: #7c3aed;
   --color-danger: #dc2626;
-  --color-marine: #0b7a3e;
+  --color-marine: #f77f00;
   --color-emblem-orange: #f77f00;
+  --color-orange-text: #c25e00;
 }
 
 :root {

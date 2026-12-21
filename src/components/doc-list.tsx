@@ -24,7 +24,7 @@ export function DocList({ docs, canArchive }: { docs: DocItem[]; canArchive: boo
       <ul className="divide-y divide-slate-100">
         {docs.map((d) => (
           <li key={d.id} className="flex flex-wrap items-center gap-3 py-3">
-            {d.mime?.startsWith("image/") ? <FileImage className="size-8 text-violet" /> : <FileText className="size-8 text-brand" />}
+            {d.mime?.startsWith("image/") ? <FileImage className="size-8 text-violet" /> : <FileText className="size-8 text-orange-text" />}
             <div className="min-w-0 flex-1">
               <p className="truncate text-sm font-semibold">{d.name}</p>
               <p className="text-xs text-slate-500">

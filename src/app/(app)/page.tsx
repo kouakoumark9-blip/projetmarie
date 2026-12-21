@@ -60,10 +60,10 @@ export default async function Dashboard() {
           <CardContent className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
             {poles.map((p) => (
               <div key={p.n}>
-                <h4 className="mb-2 text-sm font-semibold text-marine">{p.n}. {p.title}</h4>
+                <h4 className="mb-2 text-sm font-semibold text-slate-950">{p.n}. {p.title}</h4>
                 <ul className="divide-y divide-slate-100 text-sm">
                   {p.regs.map((r) => (
-                    <li key={r.kind}><Link href={`/registres/${r.kind}`} className="flex items-center justify-between py-1.5 hover:text-brand"><span>{r.menu}</span><span className="rounded bg-slate-100 px-2 text-xs font-semibold">{countOf(r.kind)}</span></Link></li>
+                    <li key={r.kind}><Link href={`/registres/${r.kind}`} className="flex items-center justify-between py-1.5 hover:text-orange-text"><span>{r.menu}</span><span className="rounded bg-slate-100 px-2 text-xs font-semibold">{countOf(r.kind)}</span></Link></li>
                   ))}
                 </ul>
               </div>
@@ -73,7 +73,7 @@ export default async function Dashboard() {
       )}
 
       <Card className="mt-4">
-        <CardHeader><CardTitle>Tâches du jour</CardTitle><Link href="/demandes" className="flex items-center gap-1 text-sm font-medium text-brand">Toutes les demandes <ArrowRight className="size-4" /></Link></CardHeader>
+        <CardHeader><CardTitle>Tâches du jour</CardTitle><Link href="/demandes" className="flex items-center gap-1 text-sm font-medium text-orange-text">Toutes les demandes <ArrowRight className="size-4" /></Link></CardHeader>
         <CardContent>
           {d.tasks.length === 0 && d.unassignedMails.length === 0 ? (
             <EmptyState icon={CheckCircle2} title="Rien à traiter pour ce profil" text="Les dossiers qui attendent votre action apparaîtront ici." />
@@ -82,7 +82,7 @@ export default async function Dashboard() {
               {d.tasks.map((r) => (
                 <li key={r.id}>
                   <Link href={`/demandes/${r.id}`} className="flex flex-wrap items-center gap-x-4 gap-y-1 py-3 hover:bg-slate-50 sm:px-2">
-                    <span className="w-40 font-mono text-sm font-semibold text-brand">{r.reference}</span>
+                    <span className="w-40 font-mono text-sm font-semibold text-orange-text">{r.reference}</span>
                     <span className="min-w-0 flex-1 truncate text-sm">{r.type?.label} — {fullName(r.citizen)}</span>
                     <span className="text-xs text-slate-500">Échéance {fmtDate(r.due_date)}</span>
                     {r.overdue && <OverdueBadge />}<StatusBadge status={r.status} />

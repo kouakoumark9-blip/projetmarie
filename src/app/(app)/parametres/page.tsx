@@ -26,7 +26,7 @@ export default async function SettingsPage({ searchParams }: { searchParams: Pro
     <>
       <PageHeader title="Paramètres" subtitle="Configuration de la commune, des circuits, de la sécurité et des données" />
       <div className="mb-4 flex gap-1 overflow-x-auto rounded-md bg-white p-1">
-        {TABS.map(([k, l]) => <Link key={k} href={`/parametres?tab=${k}`} className={cn("flex h-10 items-center whitespace-nowrap rounded-lg px-4 text-sm font-medium", tab === k ? "bg-brand text-white" : "text-slate-600 hover:bg-slate-100")}>{l}</Link>)}
+        {TABS.map(([k, l]) => <Link key={k} href={`/parametres?tab=${k}`} className={cn("flex h-10 items-center whitespace-nowrap rounded-lg px-4 text-sm font-medium", tab === k ? "bg-brand text-slate-950" : "text-slate-600 hover:bg-slate-100")}>{l}</Link>)}
       </div>
       <div className="space-y-4">
         {tab === "general" && <><GeneralPanel s={pub} /><BrandingPanel logoUrl={logoUrl} signatureUrl={settings.signature_path ? `/api/branding/signature?v=${encodeURIComponent(settings.signature_path)}` : null} /></>}

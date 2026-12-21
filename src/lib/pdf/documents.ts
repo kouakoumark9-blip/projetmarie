@@ -9,7 +9,7 @@ export async function buildReceiptPdf(r: RequestRow, c: Citizen, t: RequestType,
   const doc = newDoc("a5");
   const w = doc.internal.pageSize.getWidth();
   let y = drawHeader(doc, b, 8);
-  doc.setFont("helvetica", "bold").setFontSize(14).setTextColor(11, 122, 62).text("REÇU DE DÉPÔT", w / 2, y + 2, { align: "center" });
+  doc.setFont("helvetica", "bold").setFontSize(14).setTextColor(194, 94, 0).text("REÇU DE DÉPÔT", w / 2, y + 2, { align: "center" });
   doc.setTextColor(0);
   y += 10;
   const line = (k: string, v: string) => {
@@ -29,7 +29,7 @@ export async function buildReceiptPdf(r: RequestRow, c: Citizen, t: RequestType,
   doc.addImage(qr, "PNG", w - 14 - 38, y + 2, 38, 38);
   doc.setFont("helvetica", "normal").setFontSize(8.5);
   doc.text(doc.splitTextToSize(latin("Conservez ce reçu. Scannez le QR code pour suivre l'état de votre demande :"), 70), 14, y + 8);
-  doc.setTextColor(11, 122, 62).setFontSize(8).text(latin(trackUrl), 14, y + 24, { maxWidth: 70 });
+  doc.setTextColor(194, 94, 0).setFontSize(8).text(latin(trackUrl), 14, y + 24, { maxWidth: 70 });
   doc.setTextColor(0);
   drawFooter(doc, b, "Ce reçu ne vaut pas document officiel.");
   return pdfBuffer(doc);
@@ -47,9 +47,9 @@ export async function buildOfficialPdf(opts: {
   doc.setFont("helvetica", "normal").setFontSize(9).text(latin(`N° ${docRef}`), 14, y);
   doc.text(latin(`Réf. dossier : ${r.reference}`), w - 14, y, { align: "right" });
   y += 16;
-  doc.setFont("helvetica", "bold").setFontSize(16).setTextColor(7, 92, 46);
+  doc.setFont("helvetica", "bold").setFontSize(16).setTextColor(194, 94, 0);
   doc.text(latin(tpl.title), w / 2, y, { align: "center" });
-  doc.setLineWidth(0.6).setDrawColor(11, 122, 62).line(w / 2 - 30, y + 2, w / 2 + 30, y + 2);
+  doc.setLineWidth(0.6).setDrawColor(194, 94, 0).line(w / 2 - 30, y + 2, w / 2 + 30, y + 2);
   doc.setTextColor(0);
   y += 16;
   const vars: Record<string, string> = {
@@ -86,7 +86,7 @@ export async function buildTransmittalPdf(m: MailRow, serviceName: string, assig
   const doc = newDoc("a4");
   const w = doc.internal.pageSize.getWidth();
   let y = drawHeader(doc, b, 12);
-  doc.setFont("helvetica", "bold").setFontSize(15).setTextColor(11, 122, 62).text("BORDEREAU DE TRANSMISSION", w / 2, y + 4, { align: "center" });
+  doc.setFont("helvetica", "bold").setFontSize(15).setTextColor(194, 94, 0).text("BORDEREAU DE TRANSMISSION", w / 2, y + 4, { align: "center" });
   doc.setTextColor(0);
   y += 16;
   const kv = (k: string, v: string) => {
@@ -120,7 +120,7 @@ export async function buildReportPdf(title: string, period: string, kpis: [strin
   const doc = newDoc("a4");
   const w = doc.internal.pageSize.getWidth();
   let y = drawHeader(doc, b, 12);
-  doc.setFont("helvetica", "bold").setFontSize(15).setTextColor(11, 122, 62).text(latin(title), w / 2, y + 4, { align: "center" });
+  doc.setFont("helvetica", "bold").setFontSize(15).setTextColor(194, 94, 0).text(latin(title), w / 2, y + 4, { align: "center" });
   doc.setTextColor(90).setFont("helvetica", "normal").setFontSize(10).text(latin(period), w / 2, y + 11, { align: "center" });
   doc.setTextColor(0);
   y += 22;

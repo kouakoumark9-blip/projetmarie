@@ -53,14 +53,14 @@ export function drawHeader(doc: jsPDF, b: Branding, y = 12): number {
     doc.restoreGraphicsState();
   }
   if (b.logo) doc.addImage(b.logo.dataUrl, b.logo.fmt, 14, y, 22, 22);
-  doc.setFont("helvetica", "bold").setFontSize(10).setTextColor(7, 92, 46);
+  doc.setFont("helvetica", "bold").setFontSize(10).setTextColor(194, 94, 0);
   const lines = b.settings.commune_header.split("\n").filter(Boolean);
   lines.forEach((l, i) => {
     doc.setFont("helvetica", i === 0 ? "bold" : "normal").setFontSize(i === 0 ? 10 : 9);
     doc.text(latin(l), w / 2 + (b.logo ? 8 : 0), y + 4 + i * 4.6, { align: "center" });
   });
   const bottom = y + Math.max(24, 4 + lines.length * 4.6 + 3);
-  doc.setDrawColor(11, 122, 62).setLineWidth(0.5).line(14, bottom, w - 14, bottom);
+  doc.setDrawColor(247, 127, 0).setLineWidth(0.5).line(14, bottom, w - 14, bottom);
   doc.setTextColor(0);
   return bottom + 6;
 }
@@ -90,7 +90,7 @@ export function drawTable(doc: jsPDF, y: number, headers: string[], rows: string
     const lines = cells.map((c, i) => doc.splitTextToSize(latin(c), widths[i] - 2) as string[]);
     const rh = Math.max(...lines.map((l) => l.length)) * 4.2 + 2.5;
     if (y + rh > h - 20) { doc.addPage(); y = 16; }
-    if (bold) { doc.setFillColor(11, 122, 62).rect(x0, y, widths.reduce((a, b) => a + b, 0), rh, "F"); doc.setTextColor(255); }
+    if (bold) { doc.setFillColor(247, 127, 0).rect(x0, y, widths.reduce((a, b) => a + b, 0), rh, "F"); doc.setTextColor(0); }
     else doc.setTextColor(0);
     doc.setFont("helvetica", bold ? "bold" : "normal").setFontSize(9);
     let x = x0;

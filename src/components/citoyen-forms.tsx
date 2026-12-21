@@ -18,10 +18,10 @@ function PublicForm({ onSend, children, again }: { onSend: (f: FormData) => Prom
         <CheckCircle2 className="mx-auto size-12 text-ok" />
         <h2 className="mt-2 text-lg font-bold">Votre demande est enregistrée</h2>
         <p className="mt-3 text-sm text-slate-600">Conservez votre numéro de référence :</p>
-        <p className="mt-1 font-mono text-2xl font-bold text-brand">{state.done.reference}</p>
+        <p className="mt-1 font-mono text-2xl font-bold text-orange-text">{state.done.reference}</p>
         {state.done.tracking_code && (
           <p className="mt-4 text-sm">Code de suivi : <b className="font-mono">{state.done.tracking_code}</b><br />
-            <Link className="text-brand underline" href={`/suivi/${state.done.tracking_code}`}>Suivre l&apos;avancement de ma démarche</Link></p>
+            <Link className="text-orange-text underline" href={`/suivi/${state.done.tracking_code}`}>Suivre l&apos;avancement de ma démarche</Link></p>
         )}
         <div className="mt-5 flex justify-center gap-2">
           <Link href="/citoyen"><Button variant="outline">Retour à l&apos;accueil</Button></Link>

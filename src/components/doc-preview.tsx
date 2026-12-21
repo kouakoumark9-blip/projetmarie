@@ -8,7 +8,7 @@ export function DocPreview({ docs }: { docs: { id: string; name: string; mime: s
   const d = docs.find((x) => x.id === id);
   return (
     <div className="overflow-hidden rounded-md border border-slate-300 bg-white">
-      <div className="flex items-center gap-2 bg-marine px-4 py-2 text-sm font-semibold text-white"><Eye className="size-4" /> Prévisualisation</div>
+      <div className="flex items-center gap-2 bg-marine px-4 py-2 text-sm font-semibold text-slate-950"><Eye className="size-4" /> Prévisualisation</div>
       {!d ? <p className="p-6 text-center text-sm text-slate-500">Aucun document à prévisualiser. Ajoutez des pièces dans l&apos;onglet Documents.</p> : (
         <>
           <div className="flex items-center gap-2 border-b border-slate-200 p-2">

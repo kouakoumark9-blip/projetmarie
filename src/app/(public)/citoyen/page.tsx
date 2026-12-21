@@ -12,23 +12,23 @@ const TILES = [
 export default function CitoyenHome() {
   return (
     <>
-      <h1 className="text-2xl font-bold text-marine">Bienvenue sur le portail de la mairie</h1>
+      <h1 className="text-2xl font-bold text-slate-950">Bienvenue sur le portail de la mairie</h1>
       <p className="mt-1 text-slate-600">Effectuez vos démarches sans vous déplacer : chaque envoi reçoit un numéro de référence.</p>
 
       <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {TILES.map((t) => (
           <Link key={t.href} href={t.href} className="rounded-md border border-slate-300 bg-white hover:border-marine hover:bg-slate-50">
-            <div className="flex items-center gap-2 bg-marine px-4 py-2 text-white"><t.icon className="size-5" /><span className="font-semibold">{t.title}</span></div>
+            <div className="flex items-center gap-2 bg-marine px-4 py-2 text-slate-950"><t.icon className="size-5" /><span className="font-semibold">{t.title}</span></div>
             <p className="p-4 text-sm text-slate-600">{t.text}</p>
           </Link>
         ))}
       </div>
 
       <section className="mt-8 rounded-md border border-slate-300">
-        <div className="flex items-center gap-2 bg-marine px-4 py-2 font-semibold text-white"><Search className="size-5" /> Suivre ma démarche</div>
+        <div className="flex items-center gap-2 bg-marine px-4 py-2 font-semibold text-slate-950"><Search className="size-5" /> Suivre ma démarche</div>
         <form className="flex flex-wrap gap-2 p-4" action="/citoyen/suivre">
           <input name="code" required minLength={6} placeholder="Code de suivi (reçu ou confirmation)" className="h-11 min-w-0 flex-1 rounded-sm border border-slate-300 px-3 text-sm uppercase" />
-          <button className="h-11 rounded-sm bg-marine px-5 text-sm font-semibold text-white">Suivre</button>
+          <button className="h-11 rounded-sm bg-marine px-5 text-sm font-semibold text-slate-950">Suivre</button>
         </form>
       </section>
     </>
