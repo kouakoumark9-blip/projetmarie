@@ -20,7 +20,7 @@
 }
 
 /* Écriture agrandie de 70 % (toute l'interface est en rem) : modifier cette valeur pour ajuster. */
-html { font-size: 170%; }
+html { font-size: 136%; }
 
 body {
   background: var(--background);
