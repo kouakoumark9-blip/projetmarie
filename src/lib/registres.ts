@@ -33,6 +33,7 @@ export const POLES = [
   { n: 4, title: "Socio-culturel, sport et éducation" },
   { n: 5, title: "Police municipale et sécurité" },
   { n: 6, title: "Administration générale" },
+  { n: 7, title: "Service domanial" },
 ] as const;
 
 const sel = (key: string, label: string, options: string[], required = true): FieldDef => ({ key, label, type: "select", options, required });
@@ -170,6 +171,33 @@ export const REGISTRES: RegistreDef[] = [
     titleLabel: "Intitulé du fonds / dossier", partyLabel: "Service producteur", dateLabel: "Date de versement",
     statuses: ["Versé", "Numérisé", "Classé", "Communicable", "À éliminer", "Éliminé"],
     fields: [txt("cote", "Cote de classement", true), txt("annees", "Années extrêmes (ex. 2015-2020)"), txt("localisation", "Localisation (salle, étagère)"), sel("conservation", "Durée de conservation", ["5 ans", "10 ans", "30 ans", "Illimitée"])] },
+  // ---------- 7. Service domanial ----------
+  { kind: "patrimoine", pole: 7, module: "domaine", code: "PA", title: "Patrimoine communal", menu: "Patrimoine communal",
+    subtitle: "Inventaire des biens du domaine public et privé de la commune : terrains, bâtiments, marchés, équipements.",
+    titleLabel: "Désignation du bien", partyLabel: "Gestionnaire / affectataire", dateLabel: "Date d'acquisition ou d'inscription", amountLabel: "Valeur estimée (FCFA)",
+    statuses: ["Inscrit", "En bon état", "À réhabiliter", "Cédé", "Radié"],
+    fields: [sel("categorie", "Catégorie", ["Domaine public", "Domaine privé", "Bâtiment administratif", "Marché", "Terrain nu", "Équipement collectif", "Autre"]), txt("localisation", "Localisation"), num("superficie", "Superficie (m²)"), txt("titre", "Titre / référence foncière")] },
+  { kind: "lotissements", pole: 7, module: "domaine", code: "LO", title: "Lotissements et attribution de lots", menu: "Lotissements et lots",
+    subtitle: "Suivi des lotissements, lots disponibles, demandes et attributions de lots.",
+    titleLabel: "Lotissement / lot", partyLabel: "Demandeur ou attributaire", dateLabel: "Date de la demande", amountLabel: "Montant dû (FCFA)",
+    statuses: ["Demande reçue", "Enquête", "Commission", "Attribué", "Refusé", "Annulé"],
+    fields: [txt("lotissement", "Lotissement / quartier"), txt("ilot", "Îlot"), txt("lot", "N° de lot"), num("superficie", "Superficie (m²)"), sel("etape", "Pièce", ["Lettre d'attribution", "Attestation d'attribution", "Autre"], false)] },
+  { kind: "attestations_foncieres", pole: 7, module: "domaine", code: "AF", title: "Attestations villageoises et foncières", menu: "Attestations foncières",
+    subtitle: "Attestations villageoises, attestations de propriété coutumière, avis de la chefferie.",
+    titleLabel: "Objet / terrain concerné", partyLabel: "Demandeur", dateLabel: "Date de la demande",
+    statuses: ["Reçue", "Avis de la chefferie", "Visite de terrain", "Délivrée", "Rejetée"],
+    fields: [txt("village", "Village / campement"), txt("chef", "Chef de village / de terre consulté"), txt("limites", "Limites / voisins"), num("superficie", "Superficie (m²)")] },
+  { kind: "litiges_fonciers", pole: 7, module: "domaine", code: "LF", title: "Litiges fonciers et bornage", menu: "Litiges et bornage",
+    subtitle: "Conflits de limites, bornage, médiation entre parties et transmission aux autorités compétentes.",
+    titleLabel: "Objet du litige", partyLabel: "Plaignant", dateLabel: "Date du dépôt",
+    statuses: ["Déposé", "Convocation", "Médiation", "Concilié", "Transmis à l'autorité", "Clos"],
+    fields: [txt("partie_adverse", "Partie adverse"), txt("localisation", "Localisation / village"), sel("type", "Nature", ["Conflit de limites", "Double attribution", "Occupation illégale", "Bornage demandé", "Autre"]), dt("date_audience", "Date de convocation / médiation")] },
+  { kind: "location_biens", pole: 7, module: "domaine", code: "LB", title: "Location des biens communaux", menu: "Location des biens communaux",
+    subtitle: "Boutiques, étals, salles, terrains et autres biens loués par la commune.",
+    titleLabel: "Bien loué", partyLabel: "Locataire", dateLabel: "Date de début", amountLabel: "Loyer (FCFA)",
+    statuses: ["Demande", "Contrat signé", "En cours", "Impayé", "Résilié", "Terminé"],
+    fields: [sel("bien", "Type de bien", ["Boutique", "Étal / hangar", "Salle", "Terrain", "Autre"]), dt("date_fin", "Date de fin"), sel("periodicite", "Périodicité", ["Mensuelle", "Trimestrielle", "Annuelle", "Ponctuelle"]), txt("contrat", "N° de contrat")] },
+
 ];
 
 export const registreByKind = (k: string) => REGISTRES.find((r) => r.kind === k);

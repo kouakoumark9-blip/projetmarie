@@ -3,7 +3,7 @@ import * as React from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
-  BarChart3, BookOpen, Building2, Coins, GraduationCap, Hammer, ShieldCheck, FolderOpen, LayoutDashboard, Lock, Menu, Search, Settings, X,
+  BarChart3, BookOpen, Building2, MapPinned, Coins, GraduationCap, Hammer, ShieldCheck, FolderOpen, LayoutDashboard, Lock, Menu, Search, Settings, X,
   UserRound, ChevronDown,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -15,8 +15,9 @@ import { setActiveAgent, lockApp } from "@/app/actions/session";
 import { useRun } from "@/components/ui/feedback";
 
 type NavItem = { href: string; label: string; module: Module };
-const POLE_ICON: Record<number, React.ElementType> = { 1: BookOpen, 2: Coins, 3: Hammer, 4: GraduationCap, 5: ShieldCheck, 6: Building2 };
+const POLE_ICON: Record<number, React.ElementType> = { 1: BookOpen, 2: Coins, 3: Hammer, 4: GraduationCap, 5: ShieldCheck, 6: Building2, 7: MapPinned };
 const POLE_EXTRA: Record<number, NavItem[]> = {
+  7: [{ href: "/registres/odp", label: "Occupation du domaine public", module: "recettes" }],
   6: [
     { href: "/courrier", label: "Bureau d'ordre (courriers)", module: "courrier" },
     { href: "/documents", label: "Documents / GED", module: "documents" },
